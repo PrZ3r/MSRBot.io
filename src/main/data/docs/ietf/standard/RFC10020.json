@@ -1,0 +1,364 @@
+{
+  "abstract": "The Constrained Application Protocol (CoAP) is a web transfer protocol for constrained devices and constrained networks. In a number of use cases, constrained devices often naturally operate in groups (e.g., in a building automation scenario, all lights in a given room may need to be switched on/off as a group). This document specifies the use of CoAP for group communication, including the use of UDP/IP multicast as the default underlying data transport. Both unsecure and secure CoAP group communication are specified. Security is achieved by use of the Group Object Security for Constrained RESTful Environments (Group OSCORE) protocol. The target application area of this specification is any group communication use cases that involve resource-constrained devices or networks that support CoAP. This document obsoletes RFC 7390 and updates RFCs 7252 and 7641.",
+  "abstract$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML abstract",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "authors": [
+    {
+      "name": "Esko Dijk"
+    },
+    {
+      "name": "Marco Tiloca"
+    }
+  ],
+  "authors$meta": {
+    "confidence": "high",
+    "note": "Parsed from Datatracker doc page article:author (profile full names)",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "docId": "RFC10020",
+  "docId$meta": {
+    "confidence": "high",
+    "note": "Derived from RFC number or Datatracker identifier",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "docLabel": "IETF RFC 10020",
+  "docLabel$meta": {
+    "confidence": "high",
+    "note": "Constructed from provider and document identifier",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "docNumber": "10020",
+  "docNumber$meta": {
+    "confidence": "high",
+    "note": "From the RFC index entry (rfc-index.xml <doc-id>)",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "docTitle": "Group Communication for the Constrained Application Protocol (CoAP)",
+  "docTitle$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML title",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "docType": "Standard",
+  "docType$meta": {
+    "confidence": "high",
+    "note": "Mapped from Datatracker std_level or RFC status text",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "doi": "10.17487/RFC10020",
+  "doi$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML doi",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "href": "https://doi.org/10.17487/RFC10020",
+  "href$meta": {
+    "confidence": "high",
+    "note": "Derived from DOI (https://doi.org/<doi>)",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "issn": "2070-1721",
+  "issn$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC info page ISSN metadata",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "keywords": [
+    "Multicast",
+    "Constrained Network",
+    "IoT"
+  ],
+  "keywords$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML keywords",
+    "originalValue": [
+      "Multicast",
+      "Constrained Environments",
+      "IoT"
+    ],
+    "overridden": true,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-02T17:13:27.972Z",
+    "version": "extractDocs.js@commit:7feacc336bf9"
+  },
+  "pages": "90",
+  "pages$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML page-count",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "publicationDate": "2026-11-01",
+  "publicationDate$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML date",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "publisher": "IETF",
+  "publisher$meta": {
+    "confidence": "high",
+    "note": "Static: provider",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "references": {
+    "bibliographic": [
+      "IETF.draft-ietf-anima-constrained-voucher-32",
+      "IETF.draft-irtf-t2trg-amplification-attacks-05",
+      "IETF.draft-ietf-core-groupcomm-proxy-07",
+      "IETF.draft-ietf-core-responses-01",
+      "IETF.draft-ietf-core-coap-pubsub-22",
+      "IETF.draft-ietf-core-transport-indication-11",
+      "IETF.draft-ietf-ace-key-groupcomm-oscore-21",
+      "IETF.draft-ietf-ace-oscore-gm-admin-17",
+      "IETF.draft-tiloca-core-oscore-discovery-20",
+      "10.1109-IEEESTD.2024.10794632",
+      "IETF.draft-ietf-intarea-multicast-application-port-09",
+      "IANA.PN",
+      "RFC3307",
+      "RFC3596",
+      "RFC4787",
+      "RFC6092",
+      "RFC6550",
+      "RFC6636",
+      "RFC7258",
+      "RFC7346",
+      "RFC7390",
+      "RFC7731",
+      "RFC8323",
+      "RFC8710",
+      "RFC9019",
+      "RFC9124",
+      "RFC9176",
+      "RFC9177",
+      "RFC9200",
+      "RFC9685",
+      "RFC9777",
+      "orphan/RFC10020/h:716f6743",
+      "OMG.UML.2017"
+    ],
+    "bibliographic$meta": {
+      "confidence": "high",
+      "note": "Re-keyed after a citation parser fix (rekeyRefs.js)",
+      "originalValue": [
+        "IETF.draft-ietf-anima-constrained-voucher-32",
+        "IETF.draft-irtf-t2trg-amplification-attacks-05",
+        "IETF.draft-ietf-core-groupcomm-proxy-07",
+        "IETF.draft-ietf-core-responses-01",
+        "IETF.draft-ietf-core-coap-pubsub-22",
+        "IETF.draft-ietf-core-transport-indication-11",
+        "IETF.draft-ietf-ace-key-groupcomm-oscore-21",
+        "IETF.draft-ietf-ace-oscore-gm-admin-17",
+        "IETF.draft-tiloca-core-oscore-discovery-20",
+        "10.1109-IEEESTD.2024.10794632",
+        "IETF.draft-ietf-intarea-multicast-application-port-09",
+        "IANA.PN",
+        "RFC3307",
+        "RFC3596",
+        "RFC4787",
+        "RFC6092",
+        "RFC6550",
+        "RFC6636",
+        "RFC7258",
+        "RFC7346",
+        "RFC7390",
+        "RFC7731",
+        "RFC8323",
+        "RFC8710",
+        "RFC9019",
+        "RFC9124",
+        "RFC9176",
+        "RFC9177",
+        "RFC9200",
+        "RFC9685",
+        "RFC9777",
+        "orphan/RFC10020/h:716f6743",
+        "orphan/RFC10020/h:8dfde6cd"
+      ],
+      "overridden": true,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+      "updated": "2026-12-02T17:08:50.636Z",
+      "version": "extractDocs.js@commit:1aae856c753d"
+    },
+    "normative": [
+      "RFC1112",
+      "RFC1122",
+      "RFC2119",
+      "RFC4443",
+      "RFC4944",
+      "RFC6282",
+      "RFC6690",
+      "RFC6775",
+      "RFC7252",
+      "RFC7641",
+      "RFC7959",
+      "RFC7967",
+      "RFC8075",
+      "RFC8085",
+      "RFC8132",
+      "RFC8174",
+      "RFC8613",
+      "RFC9052",
+      "RFC9053",
+      "RFC9110",
+      "RFC9112",
+      "RFC9175",
+      "RFC9776",
+      "RFC10021"
+    ],
+    "normative$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC HTML normative references sections",
+      "originalValue": [
+      ],
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+      "updated": "2026-12-01T23:15:44.424Z",
+      "version": "extractDocs.js@commit:1aae856c753d"
+    }
+  },
+  "resolvedHref": "https://www.rfc-editor.org/info/rfc10020/",
+  "resolvedHref$meta": {
+    "confidence": "high",
+    "note": "Final URL resolved via URL redirect verification",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+    "updated": "2026-12-01T23:15:44.424Z",
+    "version": "extractDocs.js@commit:1aae856c753d"
+  },
+  "status": {
+    "active": true,
+    "active$meta": {
+      "confidence": "high",
+      "note": "Derived from supersession relationship fields",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+      "updated": "2026-12-01T23:15:44.424Z",
+      "version": "extractDocs.js@commit:1aae856c753d"
+    },
+    "amends": [
+      "RFC7252",
+      "RFC7641"
+    ],
+    "amends$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC index XML",
+      "originalValue": [
+      ],
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+      "updated": "2026-12-01T23:15:44.424Z",
+      "version": "extractDocs.js@commit:1aae856c753d"
+    },
+    "errataExist": false,
+    "errataExist$meta": {
+      "confidence": "high",
+      "note": "Derived from presence of errata links on RFC/Datatracker pages",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+      "updated": "2026-12-01T23:15:44.424Z",
+      "version": "extractDocs.js@commit:1aae856c753d"
+    },
+    "latestVersion": true,
+    "latestVersion$meta": {
+      "confidence": "high",
+      "note": "Derived from supersession relationship fields",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+      "updated": "2026-12-01T23:15:44.424Z",
+      "version": "extractDocs.js@commit:1aae856c753d"
+    },
+    "statusNote": "Proposed Standard",
+    "statusNote$meta": {
+      "confidence": "high",
+      "note": "Mapped from Datatracker doc.json std_level",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+      "updated": "2026-12-01T23:15:44.424Z",
+      "version": "extractDocs.js@commit:1aae856c753d"
+    },
+    "superseded": false,
+    "superseded$meta": {
+      "confidence": "high",
+      "note": "Derived from supersession relationship fields",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+      "updated": "2026-12-01T23:15:44.424Z",
+      "version": "extractDocs.js@commit:1aae856c753d"
+    },
+    "supersedes": [
+      "RFC7390"
+    ],
+    "supersedes$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC index XML",
+      "originalValue": [
+      ],
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10020/",
+      "updated": "2026-12-01T23:15:44.424Z",
+      "version": "extractDocs.js@commit:1aae856c753d"
+    }
+  }
+}

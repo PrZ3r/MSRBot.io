@@ -380,4 +380,11 @@ assert.strictEqual(parseRefId('IANA, "video/AV1", <https://www.iana.org/assignme
 assert.strictEqual(parseRefId('IANA, "Application for a Media Type", <https://www.iana.org/form/media-types>.', 'https://www.iana.org/form/media-types'), null); n++;
 assert.strictEqual(parseRefId('Amundsen, M., "Collection+JSON - Document Format", Web Page , July 2011, &lt; http://www.iana.org/assignments/media-types &gt;.', 'http://www.iana.org/assignments/media-types'), null); n++;
 
+// Weekly run 2026-12-01: OMG UML 2.5.1 (RFC10020) is the held OMG.UML.2017; other UML editions
+// and XMI 2.5.1 are not.
+assert.strictEqual(parseRefId('Object Management Group, "OMG Unified Modeling Language (OMG UML)", Version 2.5.1, OMG Document Number formal/2017-12-05, December 2017, <https://www.omg.org/spec/UML/2.5.1/PDF>.', 'https://www.omg.org/spec/UML/2.5.1/PDF'), 'OMG.UML.2017'); n++;
+assert.notStrictEqual(parseRefId('Object Management Group, "OMG Unified Modeling Language (OMG UML), Superstructure, V2.2", OMG formal/2009-02-02, February 2009.'), 'OMG.UML.2017'); n++;
+assert.notStrictEqual(parseRefId('Object Management Group, "Unified Modeling Language (UML), Version 1.4", formal/2001-09-67, September 2001.'), 'OMG.UML.2017'); n++;
+assert.notStrictEqual(parseRefId('Object Management Group, "XML Metadata Interchange (XMI)", Version 2.5.1, June 2015, <https://www.omg.org/spec/XMI/2.5.1/>.', 'https://www.omg.org/spec/XMI/2.5.1/'), 'OMG.UML.2017'); n++;
+
 console.log(`referencing.publisherLeadIn.test.js — ${n} cases passed`);
