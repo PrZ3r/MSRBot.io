@@ -1,0 +1,279 @@
+{
+  "$schema": "/api/schemas/documents.schema.json",
+  "apiVersion": "1.1.0",
+  "lastModified": "2026-12-08T16:01:31.192Z",
+  "sourcePath": "src/main/data/docs",
+  "docId": "RFC10076",
+  "document": {
+    "abstract": "This document updates the default address selection algorithm for Internet Protocol Version 6 (IPv6), originally specified in RFC 6724, based on accumulated operational experience. It introduces the concept of \"known-local\" Unique Local Address (ULA) prefixes within the fd00::/8 block and specifies that ULA-to-ULA communications using such prefixes should be preferred over both IPv4-to-IPv4 and GUA-to-GUA (Global Unicast Address) communications in local use scenarios. The document defines mechanisms for nodes to identify and incorporate known-local prefixes into their address selection policy tables. It introduces a requirement to implement Rule 5.5 of RFC 6724 and reduces the default precedence for 6to4 addresses. These updates enhance the supportability of typical deployment environments, including automatic and unmanaged configurations, and promote consistent IPv6-over-IPv4 precedence behavior for both ULA and GUA within local networks. The document acknowledges that certain atypical deployment models may require explicit configuration to achieve intended operational outcomes.",
+    "abstract$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC index XML abstract",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "authors": [
+      {
+        "name": "Nick Buraglio"
+      },
+      {
+        "name": "Tim Chown"
+      },
+      {
+        "name": "Jeremy Duncan"
+      }
+    ],
+    "authors$meta": {
+      "confidence": "high",
+      "note": "Parsed from Datatracker doc page article:author (profile full names)",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "docId": "RFC10076",
+    "docId$meta": {
+      "confidence": "high",
+      "note": "Derived from RFC number or Datatracker identifier",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "docLabel": "IETF RFC 10076",
+    "docLabel$meta": {
+      "confidence": "high",
+      "note": "Constructed from provider and document identifier",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "docNumber": "10076",
+    "docNumber$meta": {
+      "confidence": "high",
+      "note": "From the RFC index entry (rfc-index.xml <doc-id>)",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "docTitle": "Prioritizing Known-Local IPv6 ULAs Through Address Selection Policy",
+    "docTitle$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC index XML title",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "docType": "Standard",
+    "docType$meta": {
+      "confidence": "high",
+      "note": "Mapped from Datatracker std_level or RFC status text",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "doi": "10.17487/RFC10076",
+    "doi$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC index XML doi",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "href": "https://doi.org/10.17487/RFC10076",
+    "href$meta": {
+      "confidence": "high",
+      "note": "Derived from DOI (https://doi.org/<doi>)",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "issn": "2070-1721",
+    "issn$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC info page ISSN metadata",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "keywords": [
+      "IPv6 Address Selection"
+    ],
+    "keywords$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC index XML keywords",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "pages": "18",
+    "pages$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC index XML page-count",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "publicationDate": "2026-11-01",
+    "publicationDate$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC index XML date",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "publisher": "IETF",
+    "publisher$meta": {
+      "confidence": "high",
+      "note": "Static: provider",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "references": {
+      "bibliographic": [
+        "RFC1918",
+        "RFC6555",
+        "RFC8305",
+        "RFC3587",
+        "RFC8925",
+        "RFC3484",
+        "RFC4862",
+        "RFC3493",
+        "RFC4380",
+        "RFC5461",
+        "RFC7078"
+      ],
+      "bibliographic$meta": {
+        "confidence": "high",
+        "note": "Parsed from RFC HTML references/informative sections",
+        "originalValue": [],
+        "source": "parsed",
+        "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+        "updated": "2026-12-08T16:01:31.192Z",
+        "version": "extractDocs.js@commit:7d720b76d0a5"
+      },
+      "normative": [
+        "RFC6724",
+        "RFC8028",
+        "RFC4861",
+        "RFC2119",
+        "RFC4191",
+        "RFC4193",
+        "RFC7526",
+        "RFC10075",
+        "RFC8174"
+      ],
+      "normative$meta": {
+        "confidence": "high",
+        "note": "Parsed from RFC HTML normative references sections",
+        "originalValue": [],
+        "source": "parsed",
+        "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+        "updated": "2026-12-08T16:01:31.192Z",
+        "version": "extractDocs.js@commit:7d720b76d0a5"
+      }
+    },
+    "resolvedHref": "https://www.rfc-editor.org/info/rfc10076/",
+    "resolvedHref$meta": {
+      "confidence": "high",
+      "note": "Final URL resolved via URL redirect verification",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+      "updated": "2026-12-08T16:01:31.192Z",
+      "version": "extractDocs.js@commit:7d720b76d0a5"
+    },
+    "status": {
+      "active": true,
+      "active$meta": {
+        "confidence": "high",
+        "note": "Derived from supersession relationship fields",
+        "originalValue": null,
+        "source": "resolved",
+        "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+        "updated": "2026-12-08T16:01:31.192Z",
+        "version": "extractDocs.js@commit:7d720b76d0a5"
+      },
+      "amends": [
+        "RFC6724"
+      ],
+      "amends$meta": {
+        "confidence": "high",
+        "note": "Parsed from RFC index XML",
+        "originalValue": [],
+        "source": "parsed",
+        "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+        "updated": "2026-12-08T16:01:31.192Z",
+        "version": "extractDocs.js@commit:7d720b76d0a5"
+      },
+      "errataExist": false,
+      "errataExist$meta": {
+        "confidence": "high",
+        "note": "Derived from presence of errata links on RFC/Datatracker pages",
+        "originalValue": null,
+        "source": "parsed",
+        "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+        "updated": "2026-12-08T16:01:31.192Z",
+        "version": "extractDocs.js@commit:7d720b76d0a5"
+      },
+      "latestVersion": true,
+      "latestVersion$meta": {
+        "confidence": "high",
+        "note": "Derived from supersession relationship fields",
+        "originalValue": null,
+        "source": "resolved",
+        "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+        "updated": "2026-12-08T16:01:31.192Z",
+        "version": "extractDocs.js@commit:7d720b76d0a5"
+      },
+      "statusNote": "Proposed Standard",
+      "statusNote$meta": {
+        "confidence": "high",
+        "note": "Mapped from Datatracker doc.json std_level",
+        "originalValue": null,
+        "source": "parsed",
+        "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+        "updated": "2026-12-08T16:01:31.192Z",
+        "version": "extractDocs.js@commit:7d720b76d0a5"
+      },
+      "superseded": false,
+      "superseded$meta": {
+        "confidence": "high",
+        "note": "Derived from supersession relationship fields",
+        "originalValue": null,
+        "source": "resolved",
+        "sourceUrl": "https://www.rfc-editor.org/info/rfc10076/",
+        "updated": "2026-12-08T16:01:31.192Z",
+        "version": "extractDocs.js@commit:7d720b76d0a5"
+      }
+    }
+  }
+}
