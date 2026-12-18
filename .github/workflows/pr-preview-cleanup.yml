@@ -35,7 +35,7 @@ jobs:
         run: bash src/main/scripts/ci/publishGhPages.sh remove-previews "${{ github.event.number }}"
 
       - name: Update PR comment to mark preview removed
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           header: msr-preview
