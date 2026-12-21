@@ -9,7 +9,7 @@ Usage:
   node src/main/scripts/utils/seedBackfill.ietf.js --limit 100 --out batch.json --write
 
 --limit N takes the first N missing seeds: RFCs that supersede or update one we hold (the current
-editions, which the weekly extract keeps current), then cited RFCs, then RFCs ours supersede or
+editions, which the scheduled extract keeps current), then cited RFCs, then RFCs ours supersede or
 update, each in number order, then drafts.
 --cited seeds only the citation backlog (cited RFCs in number order, then drafts), leaving the
 relation targets for a later --relations run.
@@ -17,13 +17,14 @@ A draft is seeded only when a document outside the IETF (an SMPTE standard or pa
 it. Drafts cited only by RFCs or other drafts stay missing refs: they are the IETF's own working
 history, not documents the registry's other publishers depend on.
 --relations seeds only the RFCs named by those relations (no citation backlog, no drafts). The
-weekly extract runs it first, so an RFC that newly obsoletes or updates one we hold is pulled in.
+scheduled extract runs it first, so an RFC that newly obsoletes or updates one we hold is pulled in.
 --out <file> writes the chosen URLs as a JSON list, ready for
 `extractDocs.js --provider ietf --only <file>`.
 */
 
 const fs = require('fs');
 const path = require('path');
+const { citedOutsideIetf } = require('../../lib/ietfDrafts');
 
 const AUDIT_PATH = path.resolve(process.cwd(), 'src/main/reports/mri_presence_audit.json');
 const SEED_PATH = path.resolve(process.cwd(), 'src/main/input/seedUrls.ietf.json');
@@ -176,12 +177,10 @@ async function main() {
       .map((row) => asRfcNum(row?.refId))
       .filter((n) => Number.isInteger(n))
   )].sort((a, b) => a - b);
-  const ietfDoc = (id) => /^(?:RFC\d+|IETF\.draft-)/i.test(String(id || ''));
-  const citedOutside = (row) => (Array.isArray(row?.sightings) ? row.sightings : []).some((x) => x && x.docId && !ietfDoc(x.docId));
   const allDraftNames = [...new Set(missingRows.map((row) => asDraftName(row?.refId)).filter(Boolean))];
   const draftNames = [...new Set(
     missingRows
-      .filter(citedOutside)
+      .filter(citedOutsideIetf)
       .map((row) => asDraftName(row?.refId))
       .filter(Boolean)
   )].sort((a, b) => a.localeCompare(b));
@@ -201,7 +200,7 @@ async function main() {
       ? rfcNums.filter(unseeded).map((n) => toRfcUrl(n))
       : [...forwardNums, ...citedNums, ...backwardNums].map((n) => toRfcUrl(n));
   // A draft is seeded only if Datatracker knows it: a misprinted name in a citation
-  // ("draft-ietf-ntpntpv4-proto-11") would otherwise fail on every weekly run.
+  // ("draft-ietf-ntpntpv4-proto-11") would otherwise fail on every scheduled run.
   const candidateDrafts = relationsOnly ? [] : draftNames.filter((name) => !seedSet.has(toDraftUrl(name).toLowerCase()));
   const unknownDrafts = [];
   const missingDraftNames = [];

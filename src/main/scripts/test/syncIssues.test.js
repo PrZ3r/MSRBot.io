@@ -33,6 +33,8 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  *     closed (oldest kept); an unchanged issue is NOT rewritten just because
  *     the run footer differs; mutation budget respected; converges (a second
  *     run against the result is a no-op).
+ *     IETF drafts cited only by IETF docs get no issue, and an open one is
+ *     closed as not planned.
  *   - UNKEYED: creates for new keys, closes stale ones.
  *
  *   node src/main/scripts/test/syncIssues.test.js
@@ -64,8 +66,8 @@ function fakeGithub(state) {
             state.open.push({ number: next++, title, body });
             return { data: { number: next - 1 } };
           },
-          update: async ({ issue_number, state: st, body }) => {
-            calls.push({ op: st === 'closed' ? 'close' : 'update', number: issue_number });
+          update: async ({ issue_number, state: st, state_reason, body }) => {
+            calls.push({ op: st === 'closed' ? 'close' : 'update', number: issue_number, reason: state_reason });
             if (st === 'closed') state.open = state.open.filter(i => i.number !== issue_number);
             else state.open.find(i => i.number === issue_number).body = body;
           },
@@ -129,6 +131,22 @@ process.chdir(sandbox);
   gh = fakeGithub(busy);
   await syncMissing({ github: gh.api, context: ctx(6), core });
   assert.deepStrictEqual(ops(gh.calls), [], 'converged');
+
+  // IETF drafts: only one cited outside the IETF gets an issue; others are closed as not planned.
+  const draft = (refId, ...docIds) => ({ refId, sourceDocId: null, sightingCount: docIds.length, sightings: docIds.map(sighting), isOrphan: false, needsResolve: 'known-publisher-no-doc' });
+  fs.writeFileSync('src/main/reports/mri_presence_audit.json', JSON.stringify({ missing: [
+    draft('IETF.draft-inside-00', 'RFC9200', 'IETF.draft-other-01'),
+    draft('IETF.draft-outside-00', 'RFC9200', 'SMPTE.ST2110-10.2022'),
+    draft('RFC7744', 'RFC9200'),
+  ] }));
+  const dState = { open: [
+    { number: 1, title: 'MISSING REF: IETF.draft-inside-00', body: '' },
+    { number: 2, title: 'MISSING REF: RFC1', body: '' },
+  ] };
+  gh = fakeGithub(dState);
+  await syncMissing({ github: gh.api, context: ctx(7), core });
+  assert.deepStrictEqual(gh.calls.filter(c => c.op === 'close').map(c => [c.number, c.reason]), [[1, 'not_planned'], [2, 'completed']]);
+  assert.deepStrictEqual(gh.calls.filter(c => c.op === 'create').map(c => c.title), ['MISSING REF: IETF.draft-outside-00', 'MISSING REF: RFC7744']);
 
   // ---------------- UNKEYED ----------------
   fs.writeFileSync('src/main/reports/masterSuiteIndex.json', JSON.stringify({

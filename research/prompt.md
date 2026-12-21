@@ -99,7 +99,7 @@ Per-document JSON, search shards and small publisher lists come through whole.
   for the title, or where the user saw it cited.
 - Never fill a gap from memory. Never state docIds, numbers, parts, years or URLs you
   haven't fetched successfully.
-- "Current" means the newest edition in MSRBot (publisher data is re-extracted weekly).
+- "Current" means the newest edition in MSRBot (SMPTE data is re-extracted weekly, IETF monthly).
 - Don't quote or summarize normative content you haven't seen; point to the publisher.
 - If MSRBot conflicts with what you remember, MSRBot wins. Flag the conflict explicitly.
 - Label background knowledge "Unverified — not from MSRBot" and keep it separate. Never

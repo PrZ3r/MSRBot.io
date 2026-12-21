@@ -138,8 +138,8 @@ _Dotted lines indicate PR-triggered preview builds. MSI/MRI are rebuilt inside t
 | When | Time (UTC) | Pacific (PST) | Workflow |
 |:--|:--|:--|:--|
 | Monday | 04:15 | Sunday 20:15 | `Extract Documents - SMPTE` |
-| Tuesday | 04:45 | Monday 20:45 | `Extract Documents - IETF` |
 | 1st + 15th of month | 04:15 | prev-day 20:15 | `Validate Document URLs` (biweekly) |
+| 2nd of month | 04:45 | prev-day 20:45 | `Extract Documents - IETF` (monthly) |
 | Wednesday | 05:30 | Tuesday 21:30 | `Sync MSI/MRI issues` |
 | Sunday | 09:00 | Sunday 01:00 | `PR Preview Sweeper` |
 | Sunday | 09:30 | Sunday 01:30 | `Branch Sweeper` |

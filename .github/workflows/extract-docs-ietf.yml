@@ -2,7 +2,7 @@ name: Extract Documents - IETF
 
 on:
   schedule:
-    - cron: "45 04 * * 2"   # 21:45 PT, Tues (cron in UTC)
+    - cron: "45 04 2 * *"   # monthly: 2nd, 04:45 UTC (evening of the 1st, PT)
   workflow_dispatch:
     inputs:
       full:
@@ -51,7 +51,7 @@ jobs:
       - name: Install dependencies
         run: npm install axios cheerio dayjs
 
-      # An RFC that obsoletes or updates one we hold is seeded first, so the weekly run brings in
+      # An RFC that obsoletes or updates one we hold is seeded first, so the scheduled run brings in
       # the new edition, not just the changed status on the old one (lineage edges the MSI uses).
       # Cited RFCs we don't hold come in too, and drafts only when a non-IETF document cites them,
       # so a newly extracted external doc's IETF refs resolve on the next run.
