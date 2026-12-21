@@ -42,6 +42,10 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * already lives on `doc.references[]` via the MRI slug, so there is no
  * "missing ref" to file.
  *
+ * A cite to a document that doesn't exist (`needsResolve === 'wrong-cite'`: an
+ * RFC number never issued, a misprinted draft name) isn't a missing ref. It gets
+ * a "WRONG CITE: <refId>" issue instead, fixed in refMap.json.
+ *
  * Only priority 1 and 2 refs get an issue, most needed first, labelled
  * `priority-1` / `priority-2` (rules: src/main/lib/missingRefPriority.js; the
  * MRI build stores them in the audit). Open issues for priority 3 refs are
@@ -181,6 +185,22 @@ module.exports = async function syncMissingRefIssues({ github, context, core }) 
     }
   }
   await closeStale(false);
+
+  // Wrong cites: one issue each until a refMap entry points the cite at the real document.
+  const wrong = new Map(rawMissing.filter((m) => m && m.needsResolve === 'wrong-cite').map((m) => [`WRONG CITE: ${m.refId}`, m]));
+  const wrongOpen = (await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', labels: 'mri' }))
+    .filter((i) => i.title && i.title.startsWith('WRONG CITE: '));
+  for (const issue of wrongOpen) {
+    if (wrong.delete(issue.title) || !allowMutation('close', issue.title)) continue;
+    await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
+    mutations += 1; closed += 1;
+  }
+  for (const [title, m] of wrong) {
+    if (!allowMutation('create', title)) continue;
+    const body = [`**${m.refId}** doesn't exist: the RFC number was never issued, or Datatracker doesn't know the draft name.`, '', 'Find the document the citation means and map the cite to it in `src/main/input/refMap.json`, then re-key the citing docs.', '', 'Cited by:', formatSightings(m, 10)].join('\n');
+    await github.rest.issues.create({ owner, repo, title, body, labels: ['automated', 'mri'] });
+    mutations += 1; created += 1;
+  }
 
   // The standing reminder of what has no issue of its own.
   const tracker = all.find((i) => i.title === NOT_FILED_TITLE);

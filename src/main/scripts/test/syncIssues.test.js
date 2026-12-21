@@ -170,6 +170,19 @@ process.chdir(sandbox);
   assert.deepStrictEqual(ops(gh.calls), ['update', 'create']);
   assert.ok(named(NOT_FILED).body.includes('**1** missing refs'));
 
+  // A cite to a document that doesn't exist gets a WRONG CITE issue, closed once it is mapped.
+  write({ ...ref('RFC3889', 3), needsResolve: 'wrong-cite' });
+  const wState = { open: [] };
+  gh = fakeGithub(wState);
+  await syncMissing({ github: gh.api, context: ctx(10), core });
+  assert.deepStrictEqual(gh.calls.map(c => c.title), ['WRONG CITE: RFC3889'], 'not counted or filed as missing');
+  gh = fakeGithub(wState);
+  await syncMissing({ github: gh.api, context: ctx(11), core });
+  assert.deepStrictEqual(ops(gh.calls), [], 'converged');
+  write();
+  await syncMissing({ github: gh.api, context: ctx(12), core });
+  assert.deepStrictEqual(ops(gh.calls), ['close']);
+
   // ---------------- UNKEYED ----------------
   fs.writeFileSync('src/main/reports/masterSuiteIndex.json', JSON.stringify({
     skippedDocs: { byPublisher: { SMPTE: { items: [

@@ -2740,6 +2740,8 @@ function extractRefs($, currentDocId, opts = {}) {
       )]
     );
     const isOrdinalMarker = (markerRaw) => /^\d+(?:\.\d+)?$/.test(String(markerRaw || '').trim());
+    // refMap first: a printed RFC number can be wrong ("RFC3889", never issued).
+    const rfcMarkerId = (marker) => mapRefByCite(normalizeMarker(marker)) || normalizeMarker(marker);
     const isRfcMarker = (markerRaw) => /^RFC[\s._-]*0*\d{1,5}$/i.test(String(markerRaw || '').trim());
     const trimRfcRefTail = (textRaw) => {
       const text = String(textRaw || '').replace(/\s+/g, ' ').trim();
@@ -2797,7 +2799,7 @@ function extractRefs($, currentDocId, opts = {}) {
         // RFC2828 labels RFCs "R1591"; its R1591 entry names neither the RFC number nor the right authors.
         const rLabel = /^R(\d{3,5})$/.exec(marker);
         const refId = markerIsRfc
-          ? normalizeMarker(marker)
+          ? rfcMarkerId(marker)
           : rLabel ? `RFC${parseInt(rLabel[1], 10)}`
           : resolveXmlRefId(
             [
@@ -2929,7 +2931,7 @@ function extractRefs($, currentDocId, opts = {}) {
             // prefer that explicit target over incidental RFC links in the
             // citation prose (e.g., "... ISO 10021 and RFC 822 ...").
             const refId = isRfcMarker(marker)
-              ? normalizeMarker(marker)
+              ? rfcMarkerId(marker)
               : resolveXmlRefId(citeCandidates, hrefs);
 
             if (refId) {
@@ -3321,7 +3323,7 @@ function extractRefs($, currentDocId, opts = {}) {
         // RFC2828 labels RFCs "R1591"; its R1591 entry names neither the RFC number nor the right authors.
         const rLabel = /^R(\d{3,5})$/.exec(marker);
         const refId = markerIsRfc
-          ? normalizeMarker(marker)
+          ? rfcMarkerId(marker)
           : rLabel ? `RFC${parseInt(rLabel[1], 10)}`
           : resolveXmlRefId(
             [
@@ -3671,17 +3673,17 @@ function extractRefs($, currentDocId, opts = {}) {
         const bracketRe = /\[\s*(?:<a[^>]*>)?\s*RFC\s*([0-9]{3,5})\s*(?:<\/a>)?\s*\]/ig;
         while ((rm = bracketRe.exec(trimmedSlice)) !== null) {
           if (isInsideAnchoredResolvedRange(rm.index)) continue;
-          set.add(`RFC${parseInt(rm[1], 10)}`);
+          set.add(rfcMarkerId(`RFC${rm[1]}`));
         }
         const hrefRe = /href=["'][^"']*\/rfc([0-9]{3,5})(?:[.#?/"'][^"']*)?["']/ig;
         while ((rm = hrefRe.exec(trimmedSlice)) !== null) {
           if (isInsideAnchoredResolvedRange(rm.index)) continue;
-          set.add(`RFC${parseInt(rm[1], 10)}`);
+          set.add(rfcMarkerId(`RFC${rm[1]}`));
         }
         const bareRe = /\bRFC\s*([0-9]{3,5})\b/ig;
         while ((rm = bareRe.exec(trimmedSlice)) !== null) {
           if (isInsideAnchoredResolvedRange(rm.index)) continue;
-          set.add(`RFC${parseInt(rm[1], 10)}`);
+          set.add(rfcMarkerId(`RFC${rm[1]}`));
         }
         // A BCP cited by itself, its link leading the line: "BCP 9     "The Internet Standards
         // Process"" (RFC3160 §9.5) → BCP9. Not one inside an RFC entry ("…, BCP 14, RFC 2119").

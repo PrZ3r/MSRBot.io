@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **`extract-ietf -- --only`** takes draft registry IDs and leaves the RFC index snapshot alone, so the next scheduled run still sees index changes to RFCs it skipped.
 - **IETF extraction runs biweekly**, on the 2nd and 16th (was weekly).
 - **Missing refs are prioritized.** Priority 1: a current non-IETF standard cites it normatively, or we hold another edition. Priority 2: two or more documents cite it. Only these get `MISSING REF` issues, labelled `priority-1` / `priority-2`; the rest (including RFCs, which the IETF run seeds, and IETF-only drafts) are closed as not planned, counted in one standing issue, and listed in the new `missing_refs_worklist.md`.
+- **Wrong cites are no longer missing refs.** A cite to an RFC number never issued or a draft name that doesn't exist gets a `WRONG CITE` issue instead. The three known ones now map to the documents they mean (RFC4593, two drafts).
 - **Extract PR notes link each document.** Added and updated docIds link to the document's `href` (else `resolvedHref`).
 
 ## [v2.11.0] - 2026-10-19

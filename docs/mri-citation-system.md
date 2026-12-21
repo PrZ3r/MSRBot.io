@@ -432,6 +432,12 @@ Only priority 1 and 2 refs get an issue, labelled `priority-1` / `priority-2`
 | 2 | Two or more documents cite it |
 | 3 | Everything else, all RFCs (the scheduled IETF run seeds cited ones), and other IETF items only IETF documents cite: no issue |
 
+A cite to a document that doesn't exist (an RFC number never issued, a draft name
+Datatracker doesn't know) is not a missing ref. `seedBackfill.ietf.js --write`
+records these in `src/main/input/sources/ietf/not-found.json`, the audit marks them
+`needsResolve: 'wrong-cite'`, and each gets a "WRONG CITE" issue until a `refMap.json`
+entry points the cite at the real document.
+
 Priority 3 refs are **still missing**. One standing issue ("MISSING REFS NOT
 FILED") counts them by publisher, and `src/main/reports/missing_refs_worklist.md`
 lists them after the prioritized refs. A ref gets its own issue once it meets

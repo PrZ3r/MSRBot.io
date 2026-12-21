@@ -65,6 +65,8 @@ const { rankMissingRefs, renderWorklist } = require('../lib/missingRefPriority')
 const { keyFromDocId } = keying;
 
 const REGISTRIES_REPO_PATH = 'src/main';
+// Cites to IETF documents that don't exist, recorded by seedBackfill.ietf.js.
+const NOT_FOUND_PATH = path.join(REGISTRIES_REPO_PATH, 'input/sources/ietf/not-found.json');
 const MSI_PATH = path.join(REGISTRIES_REPO_PATH, 'reports/masterSuiteIndex.json');
 
 let __msiSuitesByKey = null;
@@ -310,6 +312,8 @@ function main() {
         };
         (sp ? present : missing).push(item);
       }
+      const noSuchDoc = new Set(fs.existsSync(NOT_FOUND_PATH) ? JSON.parse(fs.readFileSync(NOT_FOUND_PATH, 'utf8')) : []);
+      for (const m of missing) if (noSuchDoc.has(m.refId)) m.needsResolve = 'wrong-cite';
       const orphanCount = missing.filter((m) => m.isOrphan).length;
       const knownPubNoDocCount = missing.filter((m) => m.needsResolve === 'known-publisher-no-doc').length;
       // Orphan slugs are listed by count only: every one is by definition
@@ -338,7 +342,7 @@ function main() {
       ensureDir(AUDIT_OUT);
       fs.writeFileSync(AUDIT_OUT, JSON.stringify(audit, null, 2));
       const worklist = path.join(path.dirname(AUDIT_OUT), 'missing_refs_worklist.md');
-      fs.writeFileSync(worklist, renderWorklist(listed.filter((m) => m.needsResolve === 'known-publisher-no-doc')));
+      fs.writeFileSync(worklist, renderWorklist(listed.filter((m) => m.needsResolve !== 'wrong-cite')));
       if (!QUIET) console.log(`📝 MRI presence audit written: ${AUDIT_OUT}, ${worklist}`);
     } catch (e) {
       console.warn(`⚠️ Failed to write audit: ${e.message}`);
