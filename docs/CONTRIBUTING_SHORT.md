@@ -96,7 +96,7 @@ What runs when:
 
 | Workflow | Trigger |
 |:--|:--|
-| `Extract Documents - SMPTE` / `- IETF` | Cron (SMPTE weekly, Mon; IETF biweekly, 2nd + 16th) + manual |
+| `Extract Documents - SMPTE` / `- IETF` | Cron (SMPTE weekly, Mon; IETF every other Tue) + manual |
 | `Build MSI + MRI (PR)` | PRs touching data / input / config / `src/main/lib/` / the MSI-MRI scripts + manual |
 | `Refresh open data PRs` | Push to `main` that changes data or reports (merges `main` into other open data PRs; builds nothing) |
 | `Sync MSI/MRI issues` | Push to `main` that changes MSI or the presence audit, weekly (Wed), + manual |
