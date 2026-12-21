@@ -80,7 +80,7 @@ function notFiledBody(rest) {
     '',
     `Full list: [missing_refs_worklist.md](${REPORTS_URL}/missing_refs_worklist.md#not-filed-as-issues). Who cites each one: [mri_presence_audit.json](${REPORTS_URL}/mri_presence_audit.json).`,
     '',
-    'A ref gets its own issue when a second document or a current standard cites it, or when we add another edition of it.',
+    'A ref gets its own issue when a second document or a current standard cites it, or when we add another edition of it. RFCs don\'t need one: the next scheduled IETF run seeds them.',
     '',
     '| Publisher | Not filed |',
     '|---|---|',

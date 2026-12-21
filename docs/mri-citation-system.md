@@ -430,7 +430,7 @@ Only priority 1 and 2 refs get an issue, labelled `priority-1` / `priority-2`
 |---|---|
 | 1 | A current standard from outside the IETF cites it normatively, or we hold another edition of it |
 | 2 | Two or more documents cite it |
-| 3 | Everything else, and IETF drafts only IETF documents cite: no issue |
+| 3 | Everything else, all RFCs (the scheduled IETF run seeds cited ones), and other IETF items only IETF documents cite: no issue |
 
 Priority 3 refs are **still missing**. One standing issue ("MISSING REFS NOT
 FILED") counts them by publisher, and `src/main/reports/missing_refs_worklist.md`

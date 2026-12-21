@@ -60,13 +60,15 @@ const missing = [
   m('R-REC-BT.656-4', ['PAPER', B]),                    // ITU-R revision number, edition held
   m('ISO.2022', ['PAPER', B]),                          // undated: no edition to fetch
   m('IETF.draft-x-00', ['RFC9200', N], ['RFC1', B]),    // IETF-only draft
+  m('RFC7744', ['RFC9200', N], ['ST-A', N]),             // the next IETF run seeds it
+  m('IETF.slides', ['RFC9200', N], ['RFC1', B]),        // IETF citing itself
   m('IETF.draft-y-00', ['RFC9200', N], ['ST-A', N]),    // draft a SMPTE standard needs
 ];
 const ranks = rankMissingRefs(missing, docs, lineages);
 assert.deepStrictEqual(Object.fromEntries([...ranks].map(([id, r]) => [id, r.priority])), {
   'ISO.100.2000': 1, 'ISO.101.2000': 3, 'ISO.102.2000': 3, 'ISO.103.2000': 3, 'ISO.104.2000': 3,
   'ISO.105.2000': 2, 'ISO.106.2000': 3, 'SMPTE.ST259.1997': 1, 'R-REC-BT.656-4': 1, 'ISO.2022': 3,
-  'IETF.draft-x-00': 3, 'IETF.draft-y-00': 1,
+  'RFC7744': 3, 'IETF.slides': 3, 'IETF.draft-x-00': 3, 'IETF.draft-y-00': 1,
 });
 assert.deepStrictEqual(ranks.get('SMPTE.ST259.1997').heldEditions, ['SMPTE.ST259.2008']);
 

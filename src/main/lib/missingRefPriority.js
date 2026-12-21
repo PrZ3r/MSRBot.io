@@ -33,7 +33,8 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  *   1  A current standard from outside the IETF cites it normatively, or it is a missing
  *      edition of a document we hold another edition of (a gap in a lineage).
  *   2  Two or more documents cite it.
- *   3  Everything else, and IETF drafts only IETF documents cite. Still missing, but no
+ *   3  Everything else, all RFCs (the scheduled IETF run seeds a cited RFC by itself), and any
+ *      other IETF item, drafts included, that only IETF documents cite. Still missing, but no
  *      MISSING REF issue is opened: the worklist lists them and one standing issue counts them.
  *
  * buildMasterReferenceIndex.js stores the result on each `missing` entry of
@@ -42,12 +43,17 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
 const { lineageKeyFromDocId } = require('./keying');
-const { isIetfOnlyDraft } = require('./ietfDrafts');
+const { citedOutsideIetf, isIetfOnlyDraft } = require('./ietfDrafts');
 
 const PAPER_TYPES = /^(?:journal article|conference paper|book|book chapter|magazine article|thesis)$/i;
 
 function isTopLevel(doc) {
   return !!doc && doc.status?.active === true && doc.publisher !== 'IETF' && !PAPER_TYPES.test(String(doc.docType || ''));
+}
+
+// Never worth an issue: RFCs arrive on the next IETF run; the rest is the IETF citing itself.
+function isLeftToIetfRun(m) {
+  return /^RFC\d+$/.test(m.refId) || (/^IETF\./.test(m.refId) && !citedOutsideIetf(m));
 }
 
 function lineageKeyOf(refId) {
@@ -79,7 +85,7 @@ function rankMissingRefs(missing, docs, lineages) {
     const undated = held.some((id) => id.startsWith(`${m.refId}.`) || id.startsWith(`${m.refId}-`));
     const heldEditions = undated ? [] : held;
     let priority = 3;
-    if (!isIetfOnlyDraft(m)) {
+    if (!isLeftToIetfRun(m)) {
       if (topLevelNormative || heldEditions.length) priority = 1;
       else if (citingDocs >= 2) priority = 2;
     }
@@ -154,7 +160,7 @@ function renderWorklist(missing) {
   const rest = notFiled(missing);
   lines.push(
     '', '## Not filed as issues', '',
-    `These ${rest.total} refs are still missing. One gets an issue when a second document or a current standard cites it, or when we add another edition of it.`,
+    `These ${rest.total} refs are still missing. One gets an issue when a second document or a current standard cites it, or when we add another edition of it. RFCs don't need one: the next scheduled IETF run seeds them.`,
     '', `- **IETF drafts cited only by IETF documents (${rest.drafts}):** never seeded, so only counted here; \`mri_presence_audit.json\` lists them.`
   );
   for (const [fam, ids] of rest.families) lines.push(`- **${fam} (${ids.length}):** ${ids.join(', ')}`);
