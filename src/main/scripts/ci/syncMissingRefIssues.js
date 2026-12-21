@@ -40,10 +40,13 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * the registry (`needsResolve === 'known-publisher-no-doc'`) get an issue.
  * Orphan slugs (`orphan/<sourceDoc>/<suffix>`) never do — their citation data
  * already lives on `doc.references[]` via the MRI slug, so there is no
- * "missing ref" to file.
+ * "missing ref" to file. Neither do IETF drafts cited only by RFCs or other
+ * drafts: those are never seeded, so the issue could never be resolved. Any
+ * already open are closed as "not planned".
  */
 
 const fs = require('fs');
+const { isIetfOnlyDraft } = require('../../lib/ietfDrafts');
 
 const AUDIT_PATH = 'src/main/reports/mri_presence_audit.json';
 const MAX_MUTATIONS = 75;
@@ -74,11 +77,16 @@ module.exports = async function syncMissingRefIssues({ github, context, core }) 
   const audit = JSON.parse(fs.readFileSync(AUDIT_PATH, 'utf8'));
   // Backwards-compat: entries without `needsResolve` fall back to `!isOrphan`.
   const rawMissing = Array.isArray(audit.missing) ? audit.missing : [];
-  const missing = rawMissing.filter((m) => {
+  const canonical = rawMissing.filter((m) => {
     if (m && m.needsResolve) return m.needsResolve === 'known-publisher-no-doc';
     return !(m && m.isOrphan);
   });
-  const skippedOrphans = rawMissing.length - missing.length;
+  const missing = canonical.filter((m) => !isIetfOnlyDraft(m));
+  const ietfOnlyDrafts = new Set(canonical.filter(isIetfOnlyDraft).map((m) => m.refId));
+  if (ietfOnlyDrafts.size > 0) {
+    core.info(`Skipped ${ietfOnlyDrafts.size} IETF draft(s) cited only by IETF documents (never seeded; no issue to open).`);
+  }
+  const skippedOrphans = rawMissing.length - canonical.length;
   if (skippedOrphans > 0) {
     core.info(`Skipped ${skippedOrphans} orphan-slug entries (no canonical refId; no issue to open).`);
   }
@@ -131,7 +139,7 @@ module.exports = async function syncMissingRefIssues({ github, context, core }) 
     const refId = issue.title.replace(/^MISSING REF: /, '');
     if (!currentMissing.has(refId)) {
       if (!allowMutation('close', refId)) continue;
-      await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
+      await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: ietfOnlyDrafts.has(refId) ? 'not_planned' : 'completed' });
       mutations += 1; closed += 1;
     }
   }

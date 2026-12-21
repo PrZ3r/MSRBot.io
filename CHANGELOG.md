@@ -11,13 +11,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - **IETF cited-RFC backfill, batches 4–5.** 930 RFCs and the first 68 cited drafts, each batch reviewed (registry 5,688 → 6,618 RFCs). Drafts now get their revision's date and authors from Datatracker, and are seeded only when cited outside the IETF. More IEEE, ITU, ISO, ASHRAE, W3C and 3GPP citation forms parse; keyword rules extended.
-- **The weekly IETF run seeds citations too.** Besides relation targets, it seeds cited RFCs we don't hold and drafts cited outside the IETF, so an external doc's IETF refs resolve on the next run. Manual runs can pick relations only, citations only, or no seeding.
+- **The scheduled IETF run seeds citations too.** Besides relation targets, it seeds cited RFCs we don't hold and drafts cited outside the IETF, so an external doc's IETF refs resolve on the next run. Manual runs can pick relations only, citations only, or no seeding.
 
 ### Changed
 
 - **One spelling per DOI.** IEEE, Springer and NIST DOIs written in different cases now map to one ID, so case variants merge in the MRI; SMPTE DOIs keep their case.
 - **More citation forms parse.** ETSI Group Specifications (`ETSI.GS-NFV-003.2014`), IEC TR, 3GPP DynaReport links, and ITU or IEEE standard pages for cites with no readable designator. An "Accessed:" date never dates an edition, and a year printed in the cite wins over its link's. IANA's Media Types and port-number registries now resolve when cited by name (`IANA.MT`, `IANA.PN`), as does OMG UML 2.5.1 (`OMG.UML.2017`).
-- **`extract-ietf -- --only`** takes draft registry IDs and leaves the RFC index snapshot alone, so the next weekly run still sees index changes to RFCs it skipped.
+- **`extract-ietf -- --only`** takes draft registry IDs and leaves the RFC index snapshot alone, so the next scheduled run still sees index changes to RFCs it skipped.
+- **IETF extraction runs monthly**, on the 2nd (was weekly).
+- **No `MISSING REF` issues for IETF-only drafts.** Drafts cited only by IETF documents are never seeded, so the issue sync skips them and closes the open ones as not planned.
 - **Extract PR notes link each document.** Added and updated docIds link to the document's `href` (else `resolvedHref`).
 
 ## [v2.11.0] - 2026-10-19
