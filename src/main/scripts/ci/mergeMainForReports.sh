@@ -42,7 +42,7 @@
 
 set -euo pipefail
 BRANCH="${1:?usage: mergeMainForReports.sh <branch>}"
-REPORTS_RE='^src/main/reports/(masterSuiteIndex\.json|mri_presence_audit\.json|mri/)'
+REPORTS_RE='^src/main/reports/(masterSuiteIndex\.json|mri_presence_audit\.json|missing_refs_worklist\.md|mri/)'
 out() { [ -n "${GITHUB_OUTPUT:-}" ] && echo "$1" >> "$GITHUB_OUTPUT"; echo "$1"; }
 
 git fetch --no-tags --depth=50 origin \
