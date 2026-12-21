@@ -387,4 +387,9 @@ assert.notStrictEqual(parseRefId('Object Management Group, "OMG Unified Modeling
 assert.notStrictEqual(parseRefId('Object Management Group, "Unified Modeling Language (UML), Version 1.4", formal/2001-09-67, September 2001.'), 'OMG.UML.2017'); n++;
 assert.notStrictEqual(parseRefId('Object Management Group, "XML Metadata Interchange (XMI)", Version 2.5.1, June 2015, <https://www.omg.org/spec/XMI/2.5.1/>.', 'https://www.omg.org/spec/XMI/2.5.1/'), 'OMG.UML.2017'); n++;
 
+// Wrong cites: an RFC number never issued (RFC4111) and two misprinted draft names in SMPTE papers.
+assert.strictEqual(parseRefId('RFC3889 Barbir, A., Murphy, S., and Y. Yang, "Generic Threats to Routing Protocols", RFC 3889 , October 2004.', './rfc3889'), 'RFC4593'); n++;
+assert.strictEqual(parseRefId('draft-ietf-ntpntpv4-proto-11'), 'IETF.draft-ietf-ntp-ntpv4-proto-11'); n++;
+assert.strictEqual(parseRefId('draft-pantos-http-livestreaming-13'), 'IETF.draft-pantos-http-live-streaming-13'); n++;
+
 console.log(`referencing.publisherLeadIn.test.js — ${n} cases passed`);

@@ -33,8 +33,8 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  *     closed (oldest kept); an unchanged issue is NOT rewritten just because
  *     the run footer differs; mutation budget respected; converges (a second
  *     run against the result is a no-op).
- *     IETF drafts cited only by IETF docs get no issue, and an open one is
- *     closed as not planned.
+ *     only priority 1/2 refs are filed (labelled, most needed first); priority 3
+ *     ones are closed as not planned and counted in the standing issue.
  *   - UNKEYED: creates for new keys, closes stale ones.
  *
  *   node src/main/scripts/test/syncIssues.test.js
@@ -61,15 +61,19 @@ function fakeGithub(state) {
         issues: {
           listForRepo() {},
           createComment: async () => {},
-          create: async ({ title, body }) => {
+          create: async ({ title, body, labels }) => {
             calls.push({ op: 'create', title });
-            state.open.push({ number: next++, title, body });
+            state.open.push({ number: next++, title, body, labels: (labels || []).map(name => ({ name })) });
             return { data: { number: next - 1 } };
           },
-          update: async ({ issue_number, state: st, state_reason, body }) => {
+          update: async ({ issue_number, state: st, state_reason, body, labels }) => {
             calls.push({ op: st === 'closed' ? 'close' : 'update', number: issue_number, reason: state_reason });
             if (st === 'closed') state.open = state.open.filter(i => i.number !== issue_number);
-            else state.open.find(i => i.number === issue_number).body = body;
+            else {
+              const issue = state.open.find(i => i.number === issue_number);
+              issue.body = body;
+              if (labels) issue.labels = labels.map(name => ({ name }));
+            }
           },
         },
       },
@@ -132,21 +136,52 @@ process.chdir(sandbox);
   await syncMissing({ github: gh.api, context: ctx(6), core });
   assert.deepStrictEqual(ops(gh.calls), [], 'converged');
 
-  // IETF drafts: only one cited outside the IETF gets an issue; others are closed as not planned.
-  const draft = (refId, ...docIds) => ({ refId, sourceDocId: null, sightingCount: docIds.length, sightings: docIds.map(sighting), isOrphan: false, needsResolve: 'known-publisher-no-doc' });
-  fs.writeFileSync('src/main/reports/mri_presence_audit.json', JSON.stringify({ missing: [
-    draft('IETF.draft-inside-00', 'RFC9200', 'IETF.draft-other-01'),
-    draft('IETF.draft-outside-00', 'RFC9200', 'SMPTE.ST2110-10.2022'),
-    draft('RFC7744', 'RFC9200'),
-  ] }));
-  const dState = { open: [
-    { number: 1, title: 'MISSING REF: IETF.draft-inside-00', body: '' },
-    { number: 2, title: 'MISSING REF: RFC1', body: '' },
+  // Priorities: 1 and 2 are filed in order with a label; 3 is closed last, as not planned, and
+  // counted in the standing issue. Labels people added survive a priority change.
+  const ref = (refId, priority, extra = {}) => ({ refId, sourceDocId: null, sightingCount: 1, sightings: [sighting('A')], isOrphan: false, needsResolve: 'known-publisher-no-doc', priority, topLevelNormative: 0, citingDocs: 1, heldEditions: [], ...extra });
+  const write = (...missing) => fs.writeFileSync('src/main/reports/mri_presence_audit.json', JSON.stringify({ missing }));
+  const NOT_FILED = 'MISSING REFS NOT FILED: still missing, no issue of their own';
+  write(ref('ISO.1', 3), ref('ISO.2', 2, { citingDocs: 5 }), ref('SMPTE.ST259.1997', 1, { heldEditions: ['SMPTE.ST259.2008'] }), ref('IETF.draft-x-00', 3, { sightings: [sighting('RFC1')] }));
+  const pState = { open: [
+    { number: 1, title: 'MISSING REF: ISO.1', body: '', labels: [] },
+    { number: 2, title: 'MISSING REF: GONE', body: '', labels: [] },
+    { number: 3, title: 'MISSING REF: ISO.2', body: '', labels: [{ name: 'help wanted' }, { name: 'priority-1' }] },
   ] };
-  gh = fakeGithub(dState);
+  gh = fakeGithub(pState);
   await syncMissing({ github: gh.api, context: ctx(7), core });
-  assert.deepStrictEqual(gh.calls.filter(c => c.op === 'close').map(c => [c.number, c.reason]), [[1, 'not_planned'], [2, 'completed']]);
-  assert.deepStrictEqual(gh.calls.filter(c => c.op === 'create').map(c => c.title), ['MISSING REF: IETF.draft-outside-00', 'MISSING REF: RFC7744']);
+  assert.deepStrictEqual(gh.calls.map(c => [c.op, c.title || c.number, c.reason].filter(Boolean)), [
+    ['close', 2, 'completed'],
+    ['create', NOT_FILED],
+    ['create', 'MISSING REF: SMPTE.ST259.1997'],
+    ['update', 3],
+    ['close', 1, 'not_planned'],
+  ]);
+  const named = (t) => pState.open.find(i => i.title === t);
+  assert.deepStrictEqual(named('MISSING REF: ISO.2').labels.map(l => l.name), ['help wanted', 'automated', 'mri', 'missing-ref', 'priority-2']);
+  assert.ok(named('MISSING REF: SMPTE.ST259.1997').body.includes('SMPTE.ST259.2008'), 'the issue says why it matters');
+  assert.ok(named(NOT_FILED).body.includes('**2** missing refs') && named(NOT_FILED).body.includes('| ISO | 1 |'));
+  gh = fakeGithub(pState);
+  await syncMissing({ github: gh.api, context: ctx(8), core });
+  assert.deepStrictEqual(ops(gh.calls), [], 'converged');
+  // A second citation promotes a ref: it is filed and the standing count drops.
+  write(ref('ISO.1', 2, { citingDocs: 2 }), ref('ISO.2', 2, { citingDocs: 5 }), ref('SMPTE.ST259.1997', 1, { heldEditions: ['SMPTE.ST259.2008'] }), ref('IETF.draft-x-00', 3, { sightings: [sighting('RFC1')] }));
+  gh = fakeGithub(pState);
+  await syncMissing({ github: gh.api, context: ctx(9), core });
+  assert.deepStrictEqual(ops(gh.calls), ['update', 'create']);
+  assert.ok(named(NOT_FILED).body.includes('**1** missing refs'));
+
+  // A cite to a document that doesn't exist gets a WRONG CITE issue, closed once it is mapped.
+  write({ ...ref('RFC3889', 3), needsResolve: 'wrong-cite' });
+  const wState = { open: [] };
+  gh = fakeGithub(wState);
+  await syncMissing({ github: gh.api, context: ctx(10), core });
+  assert.deepStrictEqual(gh.calls.map(c => c.title), ['WRONG CITE: RFC3889'], 'not counted or filed as missing');
+  gh = fakeGithub(wState);
+  await syncMissing({ github: gh.api, context: ctx(11), core });
+  assert.deepStrictEqual(ops(gh.calls), [], 'converged');
+  write();
+  await syncMissing({ github: gh.api, context: ctx(12), core });
+  assert.deepStrictEqual(ops(gh.calls), ['close']);
 
   // ---------------- UNKEYED ----------------
   fs.writeFileSync('src/main/reports/masterSuiteIndex.json', JSON.stringify({

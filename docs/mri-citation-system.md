@@ -408,7 +408,8 @@ uses this to propagate one decision across the group.
   resolver / parser-improvement backlog.
 - `missing[]` — per-entry detail for every **non-orphan** missing ref, each
   with `refId`, `sourceDocId`, `sightingCount`, `sightings[]`, `isOrphan`,
-  `needsResolve`. Orphan slugs are counted in `orphanCount` but not listed
+  `needsResolve`, plus `priority`, `topLevelNormative`, `citingDocs` and
+  `heldEditions` (see below). Orphan slugs are counted in `orphanCount` but not listed
   (`orphansListed: false`) — every orphan is missing by definition and
   already has its own shard under `src/main/reports/mri/refs/orphan/`.
   Listing all ~40k of them made the audit ~41 MB (#1266).
@@ -421,6 +422,26 @@ before iterating. Orphan slugs are **excluded from issue creation** —
 their citation data already lives in `MRI.refs[]`, so there's no
 "missing ref" to file. They stay queryable via MRI itself (browse
 `src/main/reports/mri/refs/orphan/{sourceDoc}/`).
+
+Only priority 1 and 2 refs get an issue, labelled `priority-1` / `priority-2`
+(rules: `src/main/lib/missingRefPriority.js`):
+
+| Priority | Rule |
+|---|---|
+| 1 | A current standard from outside the IETF cites it normatively, or we hold another edition of it |
+| 2 | Two or more documents cite it |
+| 3 | Everything else, all RFCs (the scheduled IETF run seeds cited ones), and other IETF items only IETF documents cite: no issue |
+
+A cite to a document that doesn't exist (an RFC number never issued, a draft name
+Datatracker doesn't know) is not a missing ref. `seedBackfill.ietf.js --write`
+records these in `src/main/input/sources/ietf/not-found.json`, the audit marks them
+`needsResolve: 'wrong-cite'`, and each gets a "WRONG CITE" issue until a `refMap.json`
+entry points the cite at the real document.
+
+Priority 3 refs are **still missing**. One standing issue ("MISSING REFS NOT
+FILED") counts them by publisher, and `src/main/reports/missing_refs_worklist.md`
+lists them after the prioritized refs. A ref gets its own issue once it meets
+rule 1 or 2.
 
 `src/main/scripts/utils/seedBackfill.ietf.js` reads the same
 `audit.missing[]` to pick RFCs / IETF drafts to add to
