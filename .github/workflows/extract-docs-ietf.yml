@@ -2,7 +2,7 @@ name: Extract Documents - IETF
 
 on:
   schedule:
-    - cron: "45 04 2 * *"   # monthly: 2nd, 04:45 UTC (evening of the 1st, PT)
+    - cron: "45 04 2,16 * *"   # biweekly: 2nd + 16th, 04:45 UTC (evening before, PT)
   workflow_dispatch:
     inputs:
       full:
