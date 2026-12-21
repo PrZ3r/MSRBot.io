@@ -172,7 +172,7 @@ Editions flagged `status.placeholder`: known to exist from evidence, but not yet
 | SMPTE\|RP\|195\| | `SMPTE.RP195.1998` | research | Use of the Reference Mark in Manufacturer-Printed Latent Image Key Numbers for Unambiguous Film Frame Identification | `SMPTE.RP195.2004` | `SMPTE.RP195.2004` |
 | SMPTE\|RP\|197\| | `SMPTE.RP197.1998` | front-page | Film to Video Transfer List | `SMPTE.RP197.2003` | `SMPTE.RP197.2003` |
 | SMPTE\|RP\|199\| | `SMPTE.RP199.1999` | front-page | Mapping of Pictures in Wide-Screen (16:9) Scanning Structure to Retain Original Aspect Ratio of the Work | `SMPTE.RP199.2004` | `SMPTE.RP199.2004` |
-| SMPTE\|RP\|200\| | `SMPTE.RP200.1999` | front-page | Applicable for Analog Photographic Film Audio, Digital Photographic Film Audio and D-Cinema | `SMPTE.RP200.2002` | `SMPTE.RP200.2002`, `SMPTE.RP200.2012` |
+| SMPTE\|RP\|200\| | `SMPTE.RP200.1999` | front-page | Applicable for Analog Photographic Film Audio, Digital Photographic Film Audio and D-Cinema | `SMPTE.RP200.2002` | `SMPTE.RP200.2002`, `SMPTE.RP200.2012`, `SMPTE.RP200.2026-11` |
 | SMPTE\|RP\|201\| | `SMPTE.RP201.2004` | front-page | Encoding Film Transfer Information Using Vertical Interval Time Code | `SMPTE.RP201.2008` | `SMPTE.RP201.2008` |
 | SMPTE\|RP\|202\| | `SMPTE.RP202.2000` | front-page | Video Alignment for MPEG-2 Coding | `SMPTE.RP202.2008` | `SMPTE.RP202.2008` |
 | SMPTE\|RP\|205\| | `SMPTE.RP205.2000` | research | Application of Unique Material Identifiers in Production and Broadcast Environments | `SMPTE.RP205.2009` | `SMPTE.RP205.2009`, `SMPTE.RP205.2014` |
