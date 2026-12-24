@@ -40,17 +40,58 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * the registry (`needsResolve === 'known-publisher-no-doc'`) get an issue.
  * Orphan slugs (`orphan/<sourceDoc>/<suffix>`) never do — their citation data
  * already lives on `doc.references[]` via the MRI slug, so there is no
- * "missing ref" to file. Neither do IETF drafts cited only by RFCs or other
- * drafts: those are never seeded, so the issue could never be resolved. Any
- * already open are closed as "not planned".
+ * "missing ref" to file.
+ *
+ * A cite to a document that doesn't exist (`needsResolve === 'wrong-cite'`: an
+ * RFC number never issued, a misprinted draft name) isn't a missing ref. It gets
+ * a "WRONG CITE: <refId>" issue instead, fixed in refMap.json.
+ *
+ * Only priority 1 and 2 refs get an issue, most needed first, labelled
+ * `priority-1` / `priority-2` (rules: src/main/lib/missingRefPriority.js; the
+ * MRI build stores them in the audit). Open issues for priority 3 refs are
+ * closed as "not planned". Those refs are still missing, so one standing issue
+ * (NOT_FILED_TITLE) counts them and links to the full list.
  */
 
 const fs = require('fs');
-const { isIetfOnlyDraft } = require('../../lib/ietfDrafts');
+const { compareMissing, notFiled } = require('../../lib/missingRefPriority');
 
 const AUDIT_PATH = 'src/main/reports/mri_presence_audit.json';
 const MAX_MUTATIONS = 75;
 const LABELS = ['automated', 'mri', 'missing-ref'];
+const NOT_FILED_TITLE = 'MISSING REFS NOT FILED: still missing, no issue of their own';
+const REPORTS_URL = 'https://github.com/PrZ3r/MSRBot.io/blob/main/src/main/reports';
+
+const labelNames = (issue) => (issue.labels || []).map((l) => (typeof l === 'string' ? l : l.name));
+// The issue's labels with ours and the ref's current priority; labels people added are kept.
+function labelsFor(m, issue = {}) {
+  const kept = labelNames(issue).filter((l) => !/^priority-\d$/.test(l));
+  return [...new Set([...kept, ...LABELS, ...(m.priority ? [`priority-${m.priority}`] : [])])];
+}
+const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+
+function whyLine(m) {
+  const why = [];
+  if (m.topLevelNormative) why.push(`cited normatively by ${m.topLevelNormative} current standard(s) from outside the IETF`);
+  if (m.heldEditions?.length) why.push(`we hold other editions (${m.heldEditions.slice(0, 5).join(', ')}${m.heldEditions.length > 5 ? ', …' : ''})`);
+  if (!why.length) why.push(`cited by ${m.citingDocs} documents`);
+  return `Priority: **${m.priority}** (${why.join('; ')})`;
+}
+
+function notFiledBody(rest) {
+  return [
+    `**${rest.total}** missing refs have no issue of their own. They are still missing: this issue is the reminder.`,
+    '',
+    `Full list: [missing_refs_worklist.md](${REPORTS_URL}/missing_refs_worklist.md#not-filed-as-issues). Who cites each one: [mri_presence_audit.json](${REPORTS_URL}/mri_presence_audit.json).`,
+    '',
+    'A ref gets its own issue when a second document or a current standard cites it, or when we add another edition of it. RFCs don\'t need one: the next scheduled IETF run seeds them.',
+    '',
+    '| Publisher | Not filed |',
+    '|---|---|',
+    `| IETF drafts cited only by IETF documents (never seeded) | ${rest.drafts} |`,
+    ...rest.families.map(([fam, ids]) => `| ${fam} | ${ids.length} |`),
+  ].join('\n');
+}
 
 // The trailing "_Created automatically … — Run #N_" line changes every run;
 // compare bodies without it so an unchanged issue isn't rewritten each time.
@@ -81,11 +122,10 @@ module.exports = async function syncMissingRefIssues({ github, context, core }) 
     if (m && m.needsResolve) return m.needsResolve === 'known-publisher-no-doc';
     return !(m && m.isOrphan);
   });
-  const missing = canonical.filter((m) => !isIetfOnlyDraft(m));
-  const ietfOnlyDrafts = new Set(canonical.filter(isIetfOnlyDraft).map((m) => m.refId));
-  if (ietfOnlyDrafts.size > 0) {
-    core.info(`Skipped ${ietfOnlyDrafts.size} IETF draft(s) cited only by IETF documents (never seeded; no issue to open).`);
-  }
+  // An audit from before priorities has none: file everything, as before.
+  const missing = canonical.filter((m) => m.priority !== 3);
+  const rest = notFiled(canonical);
+  const unfiled = new Set(canonical.filter((m) => m.priority === 3).map((m) => m.refId));
   const skippedOrphans = rawMissing.length - canonical.length;
   if (skippedOrphans > 0) {
     core.info(`Skipped ${skippedOrphans} orphan-slug entries (no canonical refId; no issue to open).`);
@@ -135,22 +175,51 @@ module.exports = async function syncMissingRefIssues({ github, context, core }) 
 
   // Close resolved issues first — they're cheap and reflect real progress, so
   // a large create backlog can't starve them of the per-run mutation budget.
-  for (const issue of openByTitle.values()) {
-    const refId = issue.title.replace(/^MISSING REF: /, '');
-    if (!currentMissing.has(refId)) {
+  async function closeStale(notPlanned) {
+    for (const issue of openByTitle.values()) {
+      const refId = issue.title.replace(/^MISSING REF: /, '');
+      if (currentMissing.has(refId) || unfiled.has(refId) !== notPlanned) continue;
       if (!allowMutation('close', refId)) continue;
-      await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: ietfOnlyDrafts.has(refId) ? 'not_planned' : 'completed' });
+      await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: notPlanned ? 'not_planned' : 'completed' });
       mutations += 1; closed += 1;
     }
   }
+  await closeStale(false);
 
-  const orderedMissing = [...missing].sort((a, b) => (b.sightingCount || 0) - (a.sightingCount || 0));
+  // Wrong cites: one issue each until a refMap entry points the cite at the real document.
+  const wrong = new Map(rawMissing.filter((m) => m && m.needsResolve === 'wrong-cite').map((m) => [`WRONG CITE: ${m.refId}`, m]));
+  const wrongOpen = (await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', labels: 'mri' }))
+    .filter((i) => i.title && i.title.startsWith('WRONG CITE: '));
+  for (const issue of wrongOpen) {
+    if (wrong.delete(issue.title) || !allowMutation('close', issue.title)) continue;
+    await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
+    mutations += 1; closed += 1;
+  }
+  for (const [title, m] of wrong) {
+    if (!allowMutation('create', title)) continue;
+    const body = [`**${m.refId}** doesn't exist: the RFC number was never issued, or Datatracker doesn't know the draft name.`, '', 'Find the document the citation means and map the cite to it in `src/main/input/refMap.json`, then re-key the citing docs.', '', 'Cited by:', formatSightings(m, 10)].join('\n');
+    await github.rest.issues.create({ owner, repo, title, body, labels: ['automated', 'mri'] });
+    mutations += 1; created += 1;
+  }
+
+  // The standing reminder of what has no issue of its own.
+  const tracker = all.find((i) => i.title === NOT_FILED_TITLE);
+  if (rest.total && !tracker) {
+    await github.rest.issues.create({ owner, repo, title: NOT_FILED_TITLE, body: notFiledBody(rest), labels: LABELS });
+    mutations += 1; created += 1;
+  } else if (rest.total && tracker.body !== notFiledBody(rest)) {
+    await github.rest.issues.update({ owner, repo, issue_number: tracker.number, body: notFiledBody(rest) });
+    mutations += 1; updated += 1;
+  }
+
+  const orderedMissing = [...missing].sort(compareMissing);
   for (const m of orderedMissing) {
     const title = `MISSING REF: ${m.refId}`;
     const body = [
       `Detected as MISSING`,
       `RefId: **${m.refId}**`,
       `Sightings: **${m.sightingCount}**`,
+      ...(m.priority ? [whyLine(m)] : []),
       '',
       'First few sightings:',
       formatSightings(m, 10),
@@ -160,16 +229,19 @@ module.exports = async function syncMissingRefIssues({ github, context, core }) 
 
     const existing = openByTitle.get(title);
     if (existing) {
-      if (withoutFooter(existing.body) === withoutFooter(body)) continue;
+      const labels = labelsFor(m, existing);
+      if (withoutFooter(existing.body) === withoutFooter(body) && sameSet(labels, labelNames(existing))) continue;
       if (!allowMutation('update', m.refId)) continue;
-      await github.rest.issues.update({ owner, repo, issue_number: existing.number, body, labels: LABELS });
+      await github.rest.issues.update({ owner, repo, issue_number: existing.number, body, labels });
       mutations += 1; updated += 1;
     } else {
       if (!allowMutation('create', m.refId)) continue;
-      await github.rest.issues.create({ owner, repo, title, body, labels: LABELS });
+      await github.rest.issues.create({ owner, repo, title, body, labels: labelsFor(m) });
       mutations += 1; created += 1;
     }
   }
+  // Last, so clearing these never delays filing the refs that matter.
+  await closeStale(true);
 
-  core.info(`Missing-ref issue sync complete: ${missing.length} missing, ${created} created, ${updated} updated, ${closed} closed (mutations ${mutations}/${MAX_MUTATIONS}).`);
+  core.info(`Missing-ref issue sync complete: ${missing.length} to file, ${rest.total} not filed, ${created} created, ${updated} updated, ${closed} closed (mutations ${mutations}/${MAX_MUTATIONS}).`);
 };

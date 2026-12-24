@@ -112,8 +112,8 @@ MSRBot.io updates itself through a chain of automated GitHub Actions. When appro
 | Stage | Purpose | Trigger | Key Output |
 |:------|:---------|:---------|:------------|
 | Extract | Pulls and parses provider metadata (SMPTE/IETF) | Scheduled + Manual | `documents.json` |
-| MSI + MRI | Rebuilds document lineages + the reference map, committed back to the PR branch | Data PRs (incl. extract PRs) / Manual | `masterSuiteIndex.json`, `src/main/reports/mri/`, `mri_presence_audit.json` |
-| Issue sync | Opens/closes `UNKEYED` + `MISSING REF` issues from the committed reports | Push to `main` (report changes) / Weekly / Manual | GitHub issues |
+| MSI + MRI | Rebuilds document lineages + the reference map, committed back to the PR branch | Data PRs (incl. extract PRs) / Manual | `masterSuiteIndex.json`, `src/main/reports/mri/`, `mri_presence_audit.json`, [`missing_refs_worklist.md`](src/main/reports/missing_refs_worklist.md) |
+| Issue sync | Opens/closes `UNKEYED` + priority 1–2 `MISSING REF` issues from the committed reports | Push to `main` (report changes) / Weekly / Manual | GitHub issues |
 | MSR | Builds and publishes the site | Push to `main` / Manual | <https://msrbot.io/> |
 | URL Validate | Checks and normalizes links | Scheduled (throttled) / Manual | `url_validate_audit.json` |
 | PR Build Preview| Builds MSR preview prior to publication | PR updates + upstream workflow runs | <https://msrbot.io/pr/###/> |
@@ -139,7 +139,7 @@ _Dotted lines indicate PR-triggered preview builds. MSI/MRI are rebuilt inside t
 |:--|:--|:--|:--|
 | Monday | 04:15 | Sunday 20:15 | `Extract Documents - SMPTE` |
 | 1st + 15th of month | 04:15 | prev-day 20:15 | `Validate Document URLs` (biweekly) |
-| 2nd of month | 04:45 | prev-day 20:45 | `Extract Documents - IETF` (monthly) |
+| Every other Tue | 04:45 | Mon 20:45 | `Extract Documents - IETF` (biweekly) |
 | Wednesday | 05:30 | Tuesday 21:30 | `Sync MSI/MRI issues` |
 | Sunday | 09:00 | Sunday 01:00 | `PR Preview Sweeper` |
 | Sunday | 09:30 | Sunday 01:30 | `Branch Sweeper` |
