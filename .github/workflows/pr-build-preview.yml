@@ -162,7 +162,7 @@ jobs:
 
       - name: Comment preview URL on PR
         if: env.SAME_REPO == 'true'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           header: msr-preview
