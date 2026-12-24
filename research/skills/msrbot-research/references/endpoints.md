@@ -1,6 +1,6 @@
 # MSRBot endpoints
 
-Everything is static JSON served from `https://msrbot.io`: no API key, read-only. The site is rebuilt whenever the registry changes, and publisher data is re-extracted weekly.
+Everything is static JSON served from `https://msrbot.io`: no API key, read-only. The site is rebuilt whenever the registry changes, and publisher data is re-extracted on a schedule (SMPTE weekly, IETF every two weeks).
 
 ## Approved sources
 

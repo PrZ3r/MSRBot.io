@@ -1590,7 +1590,7 @@ function createIetfParser(deps) {
     return out;
   }
 
-  // Weekly runs fetch only what can have changed. A published RFC's text never changes; its
+  // Scheduled runs fetch only what can have changed. A published RFC's text never changes; its
   // status does (obsoleted-by, updated-by, current-status, is-also, errata-url), and that is
   // all in its rfc-index.xml entry. So an RFC we hold is fetched only when its entry differs
   // from the committed snapshot; new RFCs and non-RFC seeds (drafts) are always fetched.

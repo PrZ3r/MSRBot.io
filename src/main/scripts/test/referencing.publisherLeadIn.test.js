@@ -368,4 +368,28 @@ assert.strictEqual(parseRefId('ETSI, "Digital Audio Compression (AC-3, Enhanced 
 assert.strictEqual(parseRefId('ETSI, "Network Functions Virtualization (NFV); Use Cases", ETSI GR NFV 001 V1.2.1, May 2017.'), 'ETSI.GR-NFV-001.2017'); n++;
 assert.strictEqual(parseRefId('ISO, "Information Processing Systems -- Open Systems Interconnection -- Basic Reference Model -- Part 4: Management Framework", November 1989, &lt; http://standards.iso.org/ittf/PubliclyAvailableStandards/ s014258_ISO_IEC_7498-4_1989(E).zip&gt;.', 'http://standards.iso.org/ittf/PubliclyAvailableStandards/'), 'ISO.7498-4.1989'); n++;
 
+// Weekly run 2026-11-24: IANA's Media Types and port-number registries cited by name, no anchor
+// (RFC10070, RFC6762). A single media type's page or the registration form is not the registry.
+assert.strictEqual(parseRefId('IANA, "Media Types", <https://www.iana.org/assignments/media-types>.', 'https://www.iana.org/assignments/media-types'), 'IANA.MT'); n++;
+assert.strictEqual(parseRefId('Internet Assigned Numbers Authority (IANA) registry "Media Types", &lt; http://www.iana.org/assignments/ media-types/index.html &gt;.'), 'IANA.MT'); n++;
+assert.strictEqual(parseRefId('IANA Registry of MIME Media Types http://www.iana.org/assignments/media-types/ ...'), 'IANA.MT'); n++;
+assert.strictEqual(parseRefId('IANA, "Service Name and Transport Protocol Port Number Registry", &lt; http://www.iana.org/assignments/ service-names-port-numbers/ &gt;.'), 'IANA.PN'); n++;
+assert.strictEqual(parseRefId('Internet Assigned Numbers Authority (IANA) Registry, "Port Numbers", &lt; http://www.iana.org &gt;.'), 'IANA.PN'); n++;
+assert.strictEqual(parseRefId('"Service Name and Transport Protocol Port Number Registry", &lt; http://www.iana.org/assignments/ service-names-port-numbers/ &gt;.'), 'IANA.PN'); n++;
+assert.strictEqual(parseRefId('IANA, "video/AV1", <https://www.iana.org/assignments/media-types/video/AV1>.', 'https://www.iana.org/assignments/media-types/video/AV1'), null); n++;
+assert.strictEqual(parseRefId('IANA, "Application for a Media Type", <https://www.iana.org/form/media-types>.', 'https://www.iana.org/form/media-types'), null); n++;
+assert.strictEqual(parseRefId('Amundsen, M., "Collection+JSON - Document Format", Web Page , July 2011, &lt; http://www.iana.org/assignments/media-types &gt;.', 'http://www.iana.org/assignments/media-types'), null); n++;
+
+// Weekly run 2026-12-01: OMG UML 2.5.1 (RFC10020) is the held OMG.UML.2017; other UML editions
+// and XMI 2.5.1 are not.
+assert.strictEqual(parseRefId('Object Management Group, "OMG Unified Modeling Language (OMG UML)", Version 2.5.1, OMG Document Number formal/2017-12-05, December 2017, <https://www.omg.org/spec/UML/2.5.1/PDF>.', 'https://www.omg.org/spec/UML/2.5.1/PDF'), 'OMG.UML.2017'); n++;
+assert.notStrictEqual(parseRefId('Object Management Group, "OMG Unified Modeling Language (OMG UML), Superstructure, V2.2", OMG formal/2009-02-02, February 2009.'), 'OMG.UML.2017'); n++;
+assert.notStrictEqual(parseRefId('Object Management Group, "Unified Modeling Language (UML), Version 1.4", formal/2001-09-67, September 2001.'), 'OMG.UML.2017'); n++;
+assert.notStrictEqual(parseRefId('Object Management Group, "XML Metadata Interchange (XMI)", Version 2.5.1, June 2015, <https://www.omg.org/spec/XMI/2.5.1/>.', 'https://www.omg.org/spec/XMI/2.5.1/'), 'OMG.UML.2017'); n++;
+
+// Wrong cites: an RFC number never issued (RFC4111) and two misprinted draft names in SMPTE papers.
+assert.strictEqual(parseRefId('RFC3889 Barbir, A., Murphy, S., and Y. Yang, "Generic Threats to Routing Protocols", RFC 3889 , October 2004.', './rfc3889'), 'RFC4593'); n++;
+assert.strictEqual(parseRefId('draft-ietf-ntpntpv4-proto-11'), 'IETF.draft-ietf-ntp-ntpv4-proto-11'); n++;
+assert.strictEqual(parseRefId('draft-pantos-http-livestreaming-13'), 'IETF.draft-pantos-http-live-streaming-13'); n++;
+
 console.log(`referencing.publisherLeadIn.test.js — ${n} cases passed`);

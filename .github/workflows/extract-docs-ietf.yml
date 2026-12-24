@@ -2,7 +2,7 @@ name: Extract Documents - IETF
 
 on:
   schedule:
-    - cron: "45 04 * * 2"   # 21:45 PT, Tues (cron in UTC)
+    - cron: "45 04 * * 2"   # Tue 04:45 UTC (Mon evening PT); the gate job skips every other week
   workflow_dispatch:
     inputs:
       full:
@@ -24,8 +24,26 @@ permissions:
   pull-requests: write
 
 jobs:
+  # Cron can't say "every other Tuesday", so scheduled runs count whole weeks from a Tuesday that ran
+  # and go ahead on even ones. A late start (GitHub can be hours behind) still counts as its own week.
+  gate:
+    name: Biweekly gate
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.week.outputs.run }}
+    steps:
+      - id: week
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          WEEKS=$(( ($(date -u +%s) - $(date -u -d 2026-12-15 +%s)) / 604800 ))
+          if [ "$EVENT" != schedule ] || [ $((WEEKS % 2)) -eq 0 ]; then RUN=true; else RUN=false; fi
+          echo "run=$RUN" | tee -a "$GITHUB_OUTPUT"
+
   extract:
     name: Extract Docs
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     env:
       KEYWORD_VALIDATION_MODE: warn
@@ -51,7 +69,7 @@ jobs:
       - name: Install dependencies
         run: npm install axios cheerio dayjs
 
-      # An RFC that obsoletes or updates one we hold is seeded first, so the weekly run brings in
+      # An RFC that obsoletes or updates one we hold is seeded first, so the scheduled run brings in
       # the new edition, not just the changed status on the old one (lineage edges the MSI uses).
       # Cited RFCs we don't hold come in too, and drafts only when a non-IETF document cites them,
       # so a newly extracted external doc's IETF refs resolve on the next run.

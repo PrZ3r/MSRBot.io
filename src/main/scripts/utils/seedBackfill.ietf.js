@@ -9,7 +9,7 @@ Usage:
   node src/main/scripts/utils/seedBackfill.ietf.js --limit 100 --out batch.json --write
 
 --limit N takes the first N missing seeds: RFCs that supersede or update one we hold (the current
-editions, which the weekly extract keeps current), then cited RFCs, then RFCs ours supersede or
+editions, which the scheduled extract keeps current), then cited RFCs, then RFCs ours supersede or
 update, each in number order, then drafts.
 --cited seeds only the citation backlog (cited RFCs in number order, then drafts), leaving the
 relation targets for a later --relations run.
@@ -17,15 +17,19 @@ A draft is seeded only when a document outside the IETF (an SMPTE standard or pa
 it. Drafts cited only by RFCs or other drafts stay missing refs: they are the IETF's own working
 history, not documents the registry's other publishers depend on.
 --relations seeds only the RFCs named by those relations (no citation backlog, no drafts). The
-weekly extract runs it first, so an RFC that newly obsoletes or updates one we hold is pulled in.
+scheduled extract runs it first, so an RFC that newly obsoletes or updates one we hold is pulled in.
 --out <file> writes the chosen URLs as a JSON list, ready for
 `extractDocs.js --provider ietf --only <file>`.
 */
 
 const fs = require('fs');
 const path = require('path');
+const { citedOutsideIetf } = require('../../lib/ietfDrafts');
 
 const AUDIT_PATH = path.resolve(process.cwd(), 'src/main/reports/mri_presence_audit.json');
+// Cited IETF documents that don't exist: RFC numbers never issued, and draft names Datatracker
+// doesn't know. The MRI build reports these as wrong cites, not missing refs.
+const NOT_FOUND_PATH = path.resolve(process.cwd(), 'src/main/input/sources/ietf/not-found.json');
 const SEED_PATH = path.resolve(process.cwd(), 'src/main/input/seedUrls.ietf.json');
 const DOCS_DIR = path.resolve(process.cwd(), 'src/main/data/docs');
 
@@ -176,12 +180,10 @@ async function main() {
       .map((row) => asRfcNum(row?.refId))
       .filter((n) => Number.isInteger(n))
   )].sort((a, b) => a - b);
-  const ietfDoc = (id) => /^(?:RFC\d+|IETF\.draft-)/i.test(String(id || ''));
-  const citedOutside = (row) => (Array.isArray(row?.sightings) ? row.sightings : []).some((x) => x && x.docId && !ietfDoc(x.docId));
   const allDraftNames = [...new Set(missingRows.map((row) => asDraftName(row?.refId)).filter(Boolean))];
   const draftNames = [...new Set(
     missingRows
-      .filter(citedOutside)
+      .filter(citedOutsideIetf)
       .map((row) => asDraftName(row?.refId))
       .filter(Boolean)
   )].sort((a, b) => a.localeCompare(b));
@@ -201,9 +203,10 @@ async function main() {
       ? rfcNums.filter(unseeded).map((n) => toRfcUrl(n))
       : [...forwardNums, ...citedNums, ...backwardNums].map((n) => toRfcUrl(n));
   // A draft is seeded only if Datatracker knows it: a misprinted name in a citation
-  // ("draft-ietf-ntpntpv4-proto-11") would otherwise fail on every weekly run.
+  // ("draft-ietf-ntpntpv4-proto-11") would otherwise fail on every scheduled run.
   const candidateDrafts = relationsOnly ? [] : draftNames.filter((name) => !seedSet.has(toDraftUrl(name).toLowerCase()));
   const unknownDrafts = [];
+  const notFoundDrafts = [];
   const missingDraftNames = [];
   for (const name of candidateDrafts) {
     const base = name.replace(/-\d{2}$/, '');
@@ -211,6 +214,7 @@ async function main() {
     try {
       const res = await fetch(`https://datatracker.ietf.org/doc/${base}/doc.json`);
       ok = res.ok;
+      if (res.status === 404) notFoundDrafts.push(name); // not a network failure
     } catch {}
     (ok ? missingDraftNames : unknownDrafts).push(name);
   }
@@ -228,8 +232,12 @@ async function main() {
   console.log(`Cited RFCs not seeded: ${citedNums.length}`);
   console.log(`RFCs one we hold supersedes/updates, not cited, not seeded: ${backwardNums.length}`);
   console.log(`IETF draft refs not in seedUrls.ietf.json: ${missingDraftUrls.length}`);
-  if (unknownDrafts.length) console.log(`Not seeded, unknown to Datatracker (misprinted names?): ${unknownDrafts.join(', ')}`);
+  const unchecked = unknownDrafts.filter((d) => !notFoundDrafts.includes(d));
+  if (unchecked.length) console.log(`Not seeded, Datatracker lookup failed: ${unchecked.join(', ')}`);
   console.log(`RFC refs not in seedUrls.ietf.json: ${missingSeedUrls.length}`);
+  const notFound = [...rfcNums.filter((n) => notIssued.has(n)).map((n) => `RFC${n}`), ...notFoundDrafts.map((d) => `IETF.${d}`)];
+  if (notFound.length) console.log(`Wrong cites (no such document): ${notFound.join(', ')}`);
+  if (doWrite && !relationsOnly) saveJson(NOT_FOUND_PATH, notFound);
   console.log(`Total refs to backfill into seedUrls.ietf.json: ${missingAll.length}`);
   if (!missingAll.length) return;
   if (limit) console.log(`Batch (--limit ${limit}): ${batch.length} (${batch.length - batchDrafts} RFC, ${batchDrafts} draft); ${missingAll.length - batch.length} left after it`);

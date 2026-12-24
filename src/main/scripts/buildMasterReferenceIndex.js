@@ -37,7 +37,8 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  *  - --presence-only: skip adding sightings; just recompute resolution.sourcePresent/sourceDocId
  *
  * Extras:
- *  - --audit-out <path>: write a JSON audit of refs missing source docs
+ *  - --audit-out <path>: write a JSON audit of refs missing source docs, each with its priority,
+ *    and missing_refs_worklist.md next to it (see lib/missingRefPriority.js)
  *  - --limit <N>: process only the first N source documents (for quick tests)
  *  - --in <path>: path to documents.json (default: src/main/data/documents.json)
  *  - --force: flush even when no entry is marked dirty (still only rewrites files whose content changed)
@@ -60,9 +61,12 @@ const {
 const keying = require('../lib/keying');
 const { loadAllDocs } = require('../lib/registry');
 const { loadMri } = require('../lib/mriStore');
+const { rankMissingRefs, renderWorklist } = require('../lib/missingRefPriority');
 const { keyFromDocId } = keying;
 
 const REGISTRIES_REPO_PATH = 'src/main';
+// Cites to IETF documents that don't exist, recorded by seedBackfill.ietf.js.
+const NOT_FOUND_PATH = path.join(REGISTRIES_REPO_PATH, 'input/sources/ietf/not-found.json');
 const MSI_PATH = path.join(REGISTRIES_REPO_PATH, 'reports/masterSuiteIndex.json');
 
 let __msiSuitesByKey = null;
@@ -308,13 +312,18 @@ function main() {
         };
         (sp ? present : missing).push(item);
       }
+      const noSuchDoc = new Set(fs.existsSync(NOT_FOUND_PATH) ? JSON.parse(fs.readFileSync(NOT_FOUND_PATH, 'utf8')) : []);
+      for (const m of missing) if (noSuchDoc.has(m.refId)) m.needsResolve = 'wrong-cite';
       const orphanCount = missing.filter((m) => m.isOrphan).length;
       const knownPubNoDocCount = missing.filter((m) => m.needsResolve === 'known-publisher-no-doc').length;
       // Orphan slugs are listed by count only: every one is by definition
       // missing, each already has its own shard under
       // src/main/reports/mri/refs/orphan/, and no consumer files issues for
       // them. Listing all ~40k made this file ~41 MB (issue #1266).
-      const listed = missing.filter((m) => !m.isOrphan);
+      const msi = fs.existsSync(MSI_PATH) ? JSON.parse(fs.readFileSync(MSI_PATH, 'utf8')) : {};
+      const canonical = missing.filter((m) => !m.isOrphan);
+      const ranks = rankMissingRefs(canonical, docs, msi.lineages);
+      const listed = canonical.map(({ sightings, ...m }) => ({ ...m, ...ranks.get(m.refId), sightings }));
       const audit = {
         sourcePath: IN,
         processedDocs: countDocs,
@@ -332,7 +341,9 @@ function main() {
       };
       ensureDir(AUDIT_OUT);
       fs.writeFileSync(AUDIT_OUT, JSON.stringify(audit, null, 2));
-      if (!QUIET) console.log(`📝 MRI presence audit written: ${AUDIT_OUT}`);
+      const worklist = path.join(path.dirname(AUDIT_OUT), 'missing_refs_worklist.md');
+      fs.writeFileSync(worklist, renderWorklist(listed.filter((m) => m.needsResolve !== 'wrong-cite')));
+      if (!QUIET) console.log(`📝 MRI presence audit written: ${AUDIT_OUT}, ${worklist}`);
     } catch (e) {
       console.warn(`⚠️ Failed to write audit: ${e.message}`);
     }

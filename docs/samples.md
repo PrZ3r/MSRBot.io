@@ -6,7 +6,7 @@ Each stage runs on a scheduled cron and triggers follow-ups automatically after 
 ---
 
 ### Schedule Overview
-Most core workflows execute on a weekly cron, with triggered rebuilds after PR merges or manual dispatch. **`Validate Document URLs` runs biweekly** (1st + 15th of each month) — the corpus passed ~26k docs and each sweep takes 90+ minutes.
+Most core workflows execute on a weekly cron, with triggered rebuilds after PR merges or manual dispatch. **`Extract Documents - IETF` runs biweekly** (every other Tuesday, UTC), and so does **`Validate Document URLs`** (1st + 15th of each month) — the corpus passed ~26k docs and each sweep takes 90+ minutes.
 
 ---
 

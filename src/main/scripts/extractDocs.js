@@ -1231,6 +1231,8 @@ for (const doc of results) {
         logSmart(`   ↻ Updating ${doc.docId} (fields: ${changedFields.length ? changedFields.join(', ') : 'references only'})`);
         updatedDocs.push({
           docId: doc.docId,
+          href: existingDoc.href,
+          resolvedHref: existingDoc.resolvedHref,
           fields: changedFields,
           addedRefs: {
             normative: [...addedRefs.normative],
@@ -1452,13 +1454,20 @@ for (const doc of results) {
   // NEW: placeholder token that the workflow will replace with the PR /files#diff-<blob> link
   const DETAILS_DIFF_TOKEN = '__PR_DETAILS_DIFF_LINK__';
 
+  // docId linked to the href the extract picked up, so a click checks it; resolvedHref only if there is none
+  function docLink(doc) {
+    const url = [doc.href, doc.resolvedHref].find((u) => /^https?:\/\//i.test(u || ''));
+    if (!url) return doc.docId;
+    return `[${doc.docId}](${url.replace(/[()<>\s]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'))})`;
+  }
+
   // Format full details for Added
   function formatAddedDocFull(doc) {
-    return `- ${doc.docId}`;
+    return `- ${docLink(doc)}`;
   }
   // Format full details for Updated
   function formatUpdatedDocFull(doc) {
-    const lines = [`#### ${doc.docId} (updated fields: ${doc.fields.join(', ')})`];
+    const lines = [`#### ${docLink(doc)} (updated fields: ${doc.fields.join(', ')})`];
 
     // Log field updates with old and new values
     doc.fields.forEach(field => {
