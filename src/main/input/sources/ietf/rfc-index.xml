@@ -1509,6 +1509,9 @@
   </bcp-entry>
   <bcp-entry>
     <doc-id>BCP249</doc-id>
+    <is-also>
+      <doc-id>RFC10095</doc-id>
+    </is-also>
   </bcp-entry>
   <bcp-entry>
     <doc-id>BCP250</doc-id>
@@ -231426,7 +231429,7 @@ implement, it is optional to invoke.  [STANDARDS-TRACK]</p>
       <title>Editor</title>
     </author>
     <author>
-      <name>W. Hendrickx</name>
+      <name>W. Henderickx</name>
     </author>
     <author>
       <name>R. Qiu</name>
@@ -231444,7 +231447,22 @@ implement, it is optional to invoke.  [STANDARDS-TRACK]</p>
       <kw>mvpn</kw>
     </keywords>
     <abstract>
-      <p>In Multicast Virtual Private Networks (MVPNs), customer multicast flows are carried in "tunnels" through a service provider's network.  The base specifications for MVPN define BGP multicast VPN "auto-discovery routes" and specify how to use an auto-discovery route to advertise the fact that an individual customer multicast flow is being carried in a particular tunnel.  However, those specifications do not provide a way to specify, in a single such route, that multiple customer flows are being carried in a single tunnel.  Those specifications also do not provide a way to advertise that a particular tunnel is to be used by default to carry all customer flows, except in the case where that tunnel is joined by all the provider edge routers of the MVPN.  This document eliminates these restrictions by specifying the use of "wildcard" elements in the customer flow identifiers.  With wildcard elements, a single auto-discovery route can refer to multiple customer flows or even to all customer flows. [STANDARDS-TRACK]</p>
+      <p>In Multicast Virtual Private Networks (MVPNs), customer multicast&#13;
+flows are carried in "tunnels" through a service provider's network.&#13;
+The base specifications for MVPN define BGP multicast VPN&#13;
+"auto-discovery routes" and specify how to use an auto-discovery&#13;
+route to advertise the fact that an individual customer multicast&#13;
+flow is being carried in a particular tunnel.  However, those&#13;
+specifications do not provide a way to specify, in a single such&#13;
+route, that multiple customer flows are being carried in a single&#13;
+tunnel.  Those specifications also do not provide a way to advertise&#13;
+that a particular tunnel is to be used by default to carry all&#13;
+customer flows, except in the case where that tunnel is joined by all&#13;
+the provider edge routers of the MVPN.  This document eliminates&#13;
+these restrictions by specifying the use of "wildcard" elements in&#13;
+the customer flow identifiers.  With wildcard elements, a single&#13;
+auto-discovery route can refer to multiple customer flows or even to&#13;
+all customer flows.  [STANDARDS-TRACK]</p>
     </abstract>
     <draft>draft-ietf-l3vpn-mvpn-wildcards-02</draft>
     <updates>
@@ -244517,6 +244535,7 @@ implement, it is optional to invoke.  [STANDARDS-TRACK]</p>
     <current-status>INFORMATIONAL</current-status>
     <publication-status>INFORMATIONAL</publication-status>
     <stream>INDEPENDENT</stream>
+    <errata-url>https://www.rfc-editor.org/errata/rfc6986</errata-url>
     <doi>10.17487/RFC6986</doi>
   </rfc-entry>
   <rfc-entry>
@@ -318553,6 +318572,7 @@ and allocation policy as interface types.  This document updates RFC
     <stream>IETF</stream>
     <area>ops</area>
     <wg_acronym>alto</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc8896</errata-url>
     <doi>10.17487/RFC8896</doi>
   </rfc-entry>
   <rfc-entry>
@@ -349454,6 +349474,7 @@ been incorporated into this document. This document obsoletes RFC
     <stream>IETF</stream>
     <area>sec</area>
     <wg_acronym>gnap</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc9635</errata-url>
     <doi>10.17487/RFC9635</doi>
   </rfc-entry>
   <rfc-entry>
@@ -364024,6 +364045,7 @@ implementations to interoperate with each other.</p>
     <stream>IETF</stream>
     <area>art</area>
     <wg_acronym>dmarc</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc9990</errata-url>
     <doi>10.17487/RFC9990</doi>
   </rfc-entry>
   <rfc-entry>
@@ -364200,6 +364222,7 @@ implementations to interoperate with each other.</p>
     <stream>IETF</stream>
     <area>rtg</area>
     <wg_acronym>mpls</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc9994</errata-url>
     <doi>10.17487/RFC9994</doi>
   </rfc-entry>
   <rfc-entry>
@@ -367116,6 +367139,45 @@ implementations to interoperate with each other.</p>
     <doi>10.17487/RFC10084</doi>
   </rfc-entry>
   <rfc-entry>
+    <doc-id>RFC10085</doc-id>
+    <title>BGP Flow Specification Redirect-to-IP Action</title>
+    <author>
+      <name>J. Haas</name>
+    </author>
+    <author>
+      <name>W. Henderickx</name>
+    </author>
+    <author>
+      <name>A. Simpson</name>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>11</page-count>
+    <keywords>
+      <kw>bgp</kw>
+      <kw>flowspec</kw>
+    </keywords>
+    <abstract>
+      <p>RFC 8955 defines an extension to BGP that allows for the dissemination of traffic Flow Specifications. The primary application for many network operators is the distribution of traffic filtering actions for Distributed Denial-of-Service (DDoS) mitigation. RFC 8955 also defines a redirect-to-VRF (Virtual Routing and Forwarding) action for policy-based forwarding. This mechanism can be difficult to use, particularly in networks without Layer 3 VPN infrastructure.</p>
+      <p>This document defines a new redirect-to-IP Flow Specification action that provides a simpler method of policy-based forwarding. The details of the action, including the IPv4 or IPv6 target address, are encoded in newly defined BGP extended communities (see RFC 4360).</p>
+    </abstract>
+    <draft>draft-ietf-idr-flowspec-redirect-ip-16</draft>
+    <current-status>PROPOSED STANDARD</current-status>
+    <publication-status>PROPOSED STANDARD</publication-status>
+    <stream>IETF</stream>
+    <area>rtg</area>
+    <wg_acronym>idr</wg_acronym>
+    <doi>10.17487/RFC10085</doi>
+  </rfc-entry>
+  <rfc-entry>
     <doc-id>RFC10086</doc-id>
     <title>Adaptive Subscription to YANG Notifications</title>
     <author>
@@ -367317,6 +367379,121 @@ implementations to interoperate with each other.</p>
     <doi>10.17487/RFC10091</doi>
   </rfc-entry>
   <rfc-entry>
+    <doc-id>RFC10092</doc-id>
+    <title>OAuth Identity and Authorization Chaining Across Domains</title>
+    <author>
+      <name>A. Schwenkschuster</name>
+    </author>
+    <author>
+      <name>P. Kasselman</name>
+    </author>
+    <author>
+      <name>K. Burgin</name>
+    </author>
+    <author>
+      <name>M. Jenkins</name>
+    </author>
+    <author>
+      <name>B. Campbell</name>
+    </author>
+    <author>
+      <name>A. Parecki</name>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>23</page-count>
+    <keywords>
+      <kw>token exchange</kw>
+      <kw>JWT authorization grant</kw>
+      <kw>assertion</kw>
+      <kw>cross-domain</kw>
+      <kw>trust domain</kw>
+      <kw>identity chaining</kw>
+      <kw>authorization chaining</kw>
+      <kw>claims transcription</kw>
+      <kw>workload identity</kw>
+    </keywords>
+    <abstract>
+      <p>This specification describes a mechanism for preserving identity and
+   authorization information across trust domains that use the OAuth 2.0
+   Framework.  A JSON Web Token (JWT) authorization grant, obtained
+   through an intra-domain OAuth 2.0 Token Exchange, facilitates the
+   cross-domain acquisition of an access token.  The relevant identity
+   and authorization information is chained throughout the flow by being
+   conveyed in the respective artifacts exchanged at each step of the
+   process.  Chaining across multiple domains is achieved by using the
+   same protocol every time a trust domain boundary is crossed.</p>
+    </abstract>
+    <draft>draft-ietf-oauth-identity-chaining-17</draft>
+    <current-status>PROPOSED STANDARD</current-status>
+    <publication-status>PROPOSED STANDARD</publication-status>
+    <stream>IETF</stream>
+    <area>sec</area>
+    <wg_acronym>oauth</wg_acronym>
+    <doi>10.17487/RFC10092</doi>
+  </rfc-entry>
+  <rfc-entry>
+    <doc-id>RFC10093</doc-id>
+    <title>BGP Next Hop-Dependent Characteristics Attribute</title>
+    <author>
+      <name>B. Decraene</name>
+      <title>Editor</title>
+    </author>
+    <author>
+      <name>K. Kompella</name>
+    </author>
+    <author>
+      <name>S. Krier</name>
+    </author>
+    <author>
+      <name>S. Mohanty</name>
+    </author>
+    <author>
+      <name>J. Scudder</name>
+      <title>Editor</title>
+    </author>
+    <author>
+      <name>K. Wang</name>
+    </author>
+    <author>
+      <name>B. Wen</name>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>17</page-count>
+    <keywords>
+      <kw>bgp</kw>
+      <kw>nhc</kw>
+    </keywords>
+    <abstract>
+      <p>RFC 5492 allows a BGP speaker to advertise its capabilities to a peer. When a route is propagated beyond the immediate peer, it is useful to allow certain characteristics to be conveyed further. In particular, it is useful to advertise forwarding-plane features.</p>
+      <p>This specification defines a BGP transitive attribute to carry such information: the Next Hop-Dependent Characteristics Attribute (NHC). Unlike the capabilities defined by RFC 5492, the characteristics conveyed in the NHC apply solely to the routes advertised by the BGP UPDATE that contains the particular NHC.</p>
+    </abstract>
+    <draft>draft-ietf-idr-nhc-07</draft>
+    <current-status>PROPOSED STANDARD</current-status>
+    <publication-status>PROPOSED STANDARD</publication-status>
+    <stream>IETF</stream>
+    <area>rtg</area>
+    <wg_acronym>idr</wg_acronym>
+    <doi>10.17487/RFC10093</doi>
+  </rfc-entry>
+  <rfc-entry>
     <doc-id>RFC10094</doc-id>
     <title>Clarifying Segment Routing over IPv6 (SRv6) Segment Identifier (SID) List Processing</title>
     <author>
@@ -367359,6 +367536,49 @@ implementations to interoperate with each other.</p>
     <area>int</area>
     <wg_acronym>6man</wg_acronym>
     <doi>10.17487/RFC10094</doi>
+  </rfc-entry>
+  <rfc-entry>
+    <doc-id>RFC10095</doc-id>
+    <title>Protecting Credentials with HTTP APIs</title>
+    <author>
+      <name>R. Salz</name>
+    </author>
+    <author>
+      <name>M. Bishop</name>
+    </author>
+    <author>
+      <name>M. Kleidl</name>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>7</page-count>
+    <keywords>
+      <kw>password</kw>
+      <kw>credentials</kw>
+      <kw>api-key</kw>
+      <kw>cleartext</kw>
+    </keywords>
+    <abstract>
+      <p>Redirecting HTTP requests to HTTPS is a common pattern for human-facing web resources. When this is done for authenticated HTTP API traffic, client credentials are exposed to the network. This document discusses the pitfalls of the redirect approach and makes deployment recommendations for authenticated HTTP APIs. It does not specify a protocol.</p>
+    </abstract>
+    <draft>draft-ietf-httpapi-privacy-06</draft>
+    <is-also>
+      <doc-id>BCP249</doc-id>
+    </is-also>
+    <current-status>BEST CURRENT PRACTICE</current-status>
+    <publication-status>BEST CURRENT PRACTICE</publication-status>
+    <stream>IETF</stream>
+    <area>wit</area>
+    <wg_acronym>httpapi</wg_acronym>
+    <doi>10.17487/RFC10095</doi>
   </rfc-entry>
   <rfc-entry>
     <doc-id>RFC10096</doc-id>
@@ -367412,6 +367632,7 @@ implementations to interoperate with each other.</p>
     <stream>IETF</stream>
     <area>rtg</area>
     <wg_acronym>rtgwg</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc10096</errata-url>
     <doi>10.17487/RFC10096</doi>
   </rfc-entry>
   <rfc-entry>
@@ -367505,7 +367726,56 @@ implementations to interoperate with each other.</p>
     <stream>IETF</stream>
     <area>ops</area>
     <wg_acronym>netmod</wg_acronym>
+    <errata-url>https://www.rfc-editor.org/errata/rfc10099</errata-url>
     <doi>10.17487/RFC10099</doi>
+  </rfc-entry>
+  <rfc-entry>
+    <doc-id>RFC10101</doc-id>
+    <title>Virtual Private Network (VPN) Prefix Outbound Route Filter (ORF) for BGP-4</title>
+    <author>
+      <name>W. Wang</name>
+    </author>
+    <author>
+      <name>A. Wang</name>
+    </author>
+    <author>
+      <name>H. Wang</name>
+    </author>
+    <author>
+      <name>G. Mishra</name>
+    </author>
+    <author>
+      <name>J. Dong</name>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>30</page-count>
+    <keywords>
+      <kw>VPN Prefix ORF</kw>
+      <kw>VPN Prefix Quota</kw>
+      <kw>Intra-Domain</kw>
+      <kw>Sender</kw>
+      <kw>Receiver</kw>
+      <kw>VPN Prefix ORF Encoding</kw>
+    </keywords>
+    <abstract>
+      <p>This document defines an experimental specification for a new type of Outbound Route Filter (ORF), known as the Virtual Private Network (VPN) Prefix ORF. The VPN Prefix ORF mechanism is applicable when VPN routes from different VPN Routing and Forwarding (VRF) instances are exchanged through a single shared Border Gateway Protocol (BGP) session. The purpose of the VPN Prefix ORF mechanism is to control the overload of VPN routes based on Route Distinguisher (RD), Route Target (RT), and other necessary routing information. This mechanism is applicable to intra-domain scenarios.</p>
+    </abstract>
+    <draft>draft-ietf-idr-vpn-prefix-orf-45</draft>
+    <current-status>EXPERIMENTAL</current-status>
+    <publication-status>EXPERIMENTAL</publication-status>
+    <stream>IETF</stream>
+    <area>rtg</area>
+    <wg_acronym>idr</wg_acronym>
+    <doi>10.17487/RFC10101</doi>
   </rfc-entry>
   <rfc-entry>
     <doc-id>RFC10102</doc-id>
@@ -367547,6 +367817,47 @@ implementations to interoperate with each other.</p>
     <area>ops</area>
     <wg_acronym>sidrops</wg_acronym>
     <doi>10.17487/RFC10102</doi>
+  </rfc-entry>
+  <rfc-entry>
+    <doc-id>RFC10103</doc-id>
+    <title>Supply Chain Integrity, Transparency, and Trust (SCITT) Reference APIs</title>
+    <author>
+      <name>H. Birkholz</name>
+    </author>
+    <author>
+      <name>J. Geater</name>
+    </author>
+    <author>
+      <name>A. Delignat-Lavaud</name>
+    </author>
+    <date>
+      <month>December</month>
+      <year>2026</year>
+    </date>
+    <format>
+      <file-format>HTML</file-format>
+      <file-format>TXT</file-format>
+      <file-format>PDF</file-format>
+      <file-format>XML</file-format>
+    </format>
+    <page-count>22</page-count>
+    <keywords>
+      <kw>SCRAPI</kw>
+      <kw>REST</kw>
+      <kw>HTTP</kw>
+      <kw>COSE</kw>
+      <kw>CBOR</kw>
+    </keywords>
+    <abstract>
+      <p>This document specifies a Representational State Transfer (REST) API with the HTTP resources, request and response messages, and error handling needed for an interoperable implementation of a Transparency Service, as defined by the Supply Chain Integrity, Transparency, and Trust (SCITT) Architecture in RFC 9943.</p>
+    </abstract>
+    <draft>draft-ietf-scitt-scrapi-11</draft>
+    <current-status>PROPOSED STANDARD</current-status>
+    <publication-status>PROPOSED STANDARD</publication-status>
+    <stream>IETF</stream>
+    <area>sec</area>
+    <wg_acronym>scitt</wg_acronym>
+    <doi>10.17487/RFC10103</doi>
   </rfc-entry>
   <rfc-entry>
     <doc-id>RFC10107</doc-id>
