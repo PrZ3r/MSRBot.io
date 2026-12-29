@@ -1,0 +1,302 @@
+{
+  "abstract": "This document defines a mechanism to formally document an existing behavior, implemented by servers of YANG-driven network management protocols (e.g., the Network Configuration Protocol (NETCONF) and RESTCONF), on the immutability of some system-provided nodes, using a YANG metadata annotation called \"immutable\" to flag which nodes are immutable. Clients may use \"immutable\" annotations provided by the server to know beforehand why certain otherwise valid configuration requests will cause the server to return an error. The immutable flag is descriptive, documenting an existing behavior, not prescriptive, dictating server behaviors. This document updates RFCs 8040 and 8526.",
+  "abstract$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML abstract",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "authors": [
+    {
+      "name": "Qiufang Ma"
+    },
+    {
+      "name": "Qin Wu"
+    },
+    {
+      "name": "Balázs Lengyel"
+    },
+    {
+      "name": "Hongwei Li"
+    }
+  ],
+  "authors$meta": {
+    "confidence": "high",
+    "note": "Parsed from Datatracker doc page article:author (profile full names)",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "docId": "RFC10099",
+  "docId$meta": {
+    "confidence": "high",
+    "note": "Derived from RFC number or Datatracker identifier",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "docLabel": "IETF RFC 10099",
+  "docLabel$meta": {
+    "confidence": "high",
+    "note": "Constructed from provider and document identifier",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "docNumber": "10099",
+  "docNumber$meta": {
+    "confidence": "high",
+    "note": "From the RFC index entry (rfc-index.xml <doc-id>)",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "docTitle": "YANG Metadata Annotation for the Immutable Flag",
+  "docTitle$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML title",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "docType": "Standard",
+  "docType$meta": {
+    "confidence": "high",
+    "note": "Mapped from Datatracker std_level or RFC status text",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "doi": "10.17487/RFC10099",
+  "doi$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML doi",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "href": "https://doi.org/10.17487/RFC10099",
+  "href$meta": {
+    "confidence": "high",
+    "note": "Derived from DOI (https://doi.org/<doi>)",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "issn": "2070-1721",
+  "issn$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC info page ISSN metadata",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "keywords": [
+    "Immutable Flag",
+    "System Configuration"
+  ],
+  "keywords$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML keywords",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "pages": "27",
+  "pages$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML page-count",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "publicationDate": "2026-12-01",
+  "publicationDate$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML date",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "publisher": "IETF",
+  "publisher$meta": {
+    "confidence": "high",
+    "note": "Static: provider",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "references": {
+    "bibliographic": [
+      "RFC4252",
+      "RFC4253",
+      "RFC7317",
+      "RFC8340",
+      "RFC8343",
+      "RFC8530",
+      "RFC8792",
+      "RFC9000",
+      "RFC9846",
+      "RFC9907",
+      "3GPP.TS-28.623.202209",
+      "3GPP.TS-32.156.202206",
+      "W3C.xml.20081126",
+      "orphan/RFC10099/h:316fa6d7"
+    ],
+    "bibliographic$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC HTML references/informative sections",
+      "originalValue": [
+      ],
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+      "updated": "2026-12-29T13:07:04.205Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    },
+    "normative": [
+      "RFC2119",
+      "RFC3688",
+      "RFC6020",
+      "RFC6241",
+      "RFC7950",
+      "RFC7952",
+      "RFC8040",
+      "RFC8174",
+      "RFC8341",
+      "RFC8342",
+      "RFC8526",
+      "RFC8527",
+      "RFC10016"
+    ],
+    "normative$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC HTML normative references sections",
+      "originalValue": [
+      ],
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+      "updated": "2026-12-29T13:07:04.205Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    }
+  },
+  "resolvedHref": "https://www.rfc-editor.org/info/rfc10099/",
+  "resolvedHref$meta": {
+    "confidence": "high",
+    "note": "Final URL resolved via URL redirect verification",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+    "updated": "2026-12-29T13:07:04.205Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "status": {
+    "active": true,
+    "active$meta": {
+      "confidence": "high",
+      "note": "Derived from supersession relationship fields",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+      "updated": "2026-12-29T13:07:04.205Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    },
+    "amends": [
+      "RFC8040",
+      "RFC8526"
+    ],
+    "amends$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC index XML",
+      "originalValue": [
+      ],
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+      "updated": "2026-12-29T13:07:04.205Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    },
+    "errataExist": true,
+    "errataExist$meta": {
+      "confidence": "high",
+      "note": "Derived from presence of errata links on RFC/Datatracker pages",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+      "updated": "2026-12-29T13:07:04.205Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    },
+    "errataUrl": [
+      "https://www.rfc-editor.org/errata/rfc10099",
+      "https://www.rfc-editor.org/errata_search.php?rfc=10099",
+      "https://www.rfc-editor.org/rfc/inline-errata/rfc10099.html"
+    ],
+    "errataUrl$meta": {
+      "confidence": "high",
+      "note": "Parsed from errata links on RFC/Datatracker pages",
+      "originalValue": [
+      ],
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+      "updated": "2026-12-29T13:07:04.205Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    },
+    "latestVersion": true,
+    "latestVersion$meta": {
+      "confidence": "high",
+      "note": "Derived from supersession relationship fields",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+      "updated": "2026-12-29T13:07:04.205Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    },
+    "statusNote": "Proposed Standard",
+    "statusNote$meta": {
+      "confidence": "high",
+      "note": "Mapped from Datatracker doc.json std_level",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+      "updated": "2026-12-29T13:07:04.205Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    },
+    "superseded": false,
+    "superseded$meta": {
+      "confidence": "high",
+      "note": "Derived from supersession relationship fields",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc10099/",
+      "updated": "2026-12-29T13:07:04.205Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    }
+  }
+}
