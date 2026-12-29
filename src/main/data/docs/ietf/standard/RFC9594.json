@@ -1,0 +1,300 @@
+{
+  "abstract": "This document defines how to use the Authentication and Authorization for Constrained Environments (ACE) framework to distribute keying material and configuration parameters for secure group communication. Candidate group members that act as Clients and are authorized to join a group can do so by interacting with a Key Distribution Center (KDC) acting as the Resource Server, from which they obtain the keying material to communicate with other group members. While defining general message formats as well as the interface and operations available at the KDC, this document supports different approaches and protocols for secure group communication. Therefore, details are delegated to separate application profiles of this document as specialized instances that target a particular group communication approach and define how communications in the group are protected. Compliance requirements for such application profiles are also specified.",
+  "abstract$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML abstract",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "authors": [
+    {
+      "name": "Francesca Palombini"
+    },
+    {
+      "name": "Marco Tiloca"
+    }
+  ],
+  "authors$meta": {
+    "confidence": "high",
+    "note": "Parsed from Datatracker doc page article:author (profile full names)",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "docId": "RFC9594",
+  "docId$meta": {
+    "confidence": "high",
+    "note": "Derived from RFC number or Datatracker identifier",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "docLabel": "IETF RFC 9594",
+  "docLabel$meta": {
+    "confidence": "high",
+    "note": "Constructed from provider and document identifier",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "docNumber": "9594",
+  "docNumber$meta": {
+    "confidence": "high",
+    "note": "From the RFC index entry (rfc-index.xml <doc-id>)",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "docTitle": "Key Provisioning for Group Communication Using Authentication and Authorization for Constrained Environments (ACE)",
+  "docTitle$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML title",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "docType": "Standard",
+  "docType$meta": {
+    "confidence": "high",
+    "note": "Mapped from Datatracker std_level or RFC status text",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "doi": "10.17487/RFC9594",
+  "doi$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML doi",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "href": "https://doi.org/10.17487/RFC9594",
+  "href$meta": {
+    "confidence": "high",
+    "note": "Derived from DOI (https://doi.org/<doi>)",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "issn": "2070-1721",
+  "issn$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC info page ISSN metadata",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "keywords": [
+    "Key Management",
+    "Access Control",
+    "Constrained Application Protocol (CoAP)",
+    "Multicast Security"
+  ],
+  "keywords$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML keywords",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "pages": "97",
+  "pages$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML page-count",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "publicationDate": "2024-09-01",
+  "publicationDate$meta": {
+    "confidence": "high",
+    "note": "Parsed from RFC index XML date",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "publisher": "IETF",
+  "publisher$meta": {
+    "confidence": "high",
+    "note": "Static: provider",
+    "originalValue": null,
+    "source": "parsed",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "references": {
+    "bibliographic": [
+      "IETF.draft-ietf-cose-cbor-encoded-cert-11",
+      "IETF.draft-ietf-core-coap-pubsub-14",
+      "IETF.draft-ietf-core-groupcomm-bis-11",
+      "IETF.draft-ietf-core-oscore-groupcomm-22",
+      "IETF.draft-tiloca-core-oscore-discovery-16",
+      "RFC2093",
+      "RFC2094",
+      "RFC2627",
+      "RFC3986",
+      "RFC5280",
+      "RFC7519",
+      "RFC7641",
+      "RFC7959",
+      "RFC8259",
+      "RFC8392",
+      "RFC8613",
+      "RFC9202",
+      "RFC9203",
+      "RFC9277",
+      "RFC9431"
+    ],
+    "bibliographic$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC HTML references/informative sections",
+      "originalValue": [
+      ],
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+      "updated": "2026-12-29T13:07:03.167Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    },
+    "normative": [
+      "RFC2119",
+      "RFC3629",
+      "RFC6690",
+      "RFC6749",
+      "RFC6838",
+      "RFC7252",
+      "RFC7967",
+      "RFC8126",
+      "RFC8174",
+      "RFC8610",
+      "RFC8747",
+      "RFC8949",
+      "RFC9052",
+      "RFC9053",
+      "RFC9200",
+      "RFC9237",
+      "RFC9290",
+      "RFC9338",
+      "orphan/RFC9594/h:bd88a132",
+      "orphan/RFC9594/h:e3c0fee5",
+      "orphan/RFC9594/h:a55984e0",
+      "orphan/RFC9594/h:5ed96448",
+      "orphan/RFC9594/h:f477db06"
+    ],
+    "normative$meta": {
+      "confidence": "high",
+      "note": "Parsed from RFC HTML normative references sections",
+      "originalValue": [
+      ],
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+      "updated": "2026-12-29T13:07:03.167Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    }
+  },
+  "resolvedHref": "https://www.rfc-editor.org/info/rfc9594/",
+  "resolvedHref$meta": {
+    "confidence": "high",
+    "note": "Final URL resolved via URL redirect verification",
+    "originalValue": null,
+    "source": "resolved",
+    "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+    "updated": "2026-12-29T13:07:03.167Z",
+    "version": "extractDocs.js@commit:faabcac58693"
+  },
+  "status": {
+    "active": true,
+    "active$meta": {
+      "confidence": "high",
+      "note": "Derived from supersession relationship fields",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+      "updated": "2026-12-29T13:07:03.167Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    },
+    "errataExist": true,
+    "errataExist$meta": {
+      "confidence": "high",
+      "note": "Derived from presence of errata links on RFC/Datatracker pages",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+      "updated": "2026-12-29T13:07:03.167Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    },
+    "errataUrl": [
+      "https://www.rfc-editor.org/errata/rfc9594",
+      "https://www.rfc-editor.org/errata_search.php?rfc=9594",
+      "https://www.rfc-editor.org/rfc/inline-errata/rfc9594.html"
+    ],
+    "errataUrl$meta": {
+      "confidence": "high",
+      "note": "Parsed from errata links on RFC/Datatracker pages",
+      "originalValue": [
+      ],
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+      "updated": "2026-12-29T13:07:03.167Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    },
+    "latestVersion": true,
+    "latestVersion$meta": {
+      "confidence": "high",
+      "note": "Derived from supersession relationship fields",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+      "updated": "2026-12-29T13:07:03.167Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    },
+    "statusNote": "Proposed Standard",
+    "statusNote$meta": {
+      "confidence": "high",
+      "note": "Mapped from Datatracker doc.json std_level",
+      "originalValue": null,
+      "source": "parsed",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+      "updated": "2026-12-29T13:07:03.167Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    },
+    "superseded": false,
+    "superseded$meta": {
+      "confidence": "high",
+      "note": "Derived from supersession relationship fields",
+      "originalValue": null,
+      "source": "resolved",
+      "sourceUrl": "https://www.rfc-editor.org/info/rfc9594/",
+      "updated": "2026-12-29T13:07:03.167Z",
+      "version": "extractDocs.js@commit:faabcac58693"
+    }
+  }
+}
