@@ -1,29 +1,28 @@
 {
-  "generatedAt": "2026-12-16T03:53:32.263Z",
+  "generatedAt": "2027-01-01T16:27:03.828Z",
   "target": "documents.json",
-  "good": 34979,
+  "good": 34977,
   "skippedByDomain": 0,
   "skippedByPublisher": 0,
   "index": {
-    "error": 1017,
+    "error": 1019,
     "errorBreakdown": {
-      "Unreachable (403)": 305,
-      "Unreachable (404)": 674,
-      "Unreachable (409)": 1,
-      "Unreachable (502)": 7,
+      "Unreachable (403)": 303,
+      "Unreachable (404)": 675,
       "Unreachable (530)": 2,
-      "Unreachable (ECONNABORTED)": 16,
+      "Unreachable (ECONNABORTED)": 26,
+      "Unreachable (ENETUNREACH)": 1,
       "Unreachable (ENOTFOUND)": 1,
       "Unreachable (ERR_FR_TOO_MANY_REDIRECTS)": 11
     },
-    "redirectMismatch": 150,
+    "redirectMismatch": 160,
     "redirectBreakdown": {
       "undefined": 0,
-      "other": 150
+      "other": 160
     },
-    "expectationMismatch": 114,
+    "expectationMismatch": 125,
     "expectationBreakdown": {
-      "SMPTE.resolvedHref.journals-prefix": 80,
+      "SMPTE.resolvedHref.journals-prefix": 91,
       "SMPTE.href.ag-prefix": 33,
       "SMPTE.href.doi-prefix": 1
     }
@@ -346,16 +345,6 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18554",
-          "message": "Unreachable (403)",
-          "explanation": "The server refused access to the URL.",
-          "recommendedAction": "Check if the resource requires authentication or is private.",
-          "riskLevel": "High"
-        },
-        {
-          "docId": "AES-R2.2004",
-          "publisher": "AES",
-          "field": "href",
-          "url": "http://www.aes.org/publications/standards/search.cfm?docID=9",
           "message": "Unreachable (403)",
           "explanation": "The server refused access to the URL.",
           "recommendedAction": "Check if the resource requires authentication or is private.",
@@ -3036,16 +3025,6 @@
           "publisher": "NFPA",
           "field": "href",
           "url": "https://webstore.ansi.org/standards/nfpa/nfpa90a2021",
-          "message": "Unreachable (403)",
-          "explanation": "The server refused access to the URL.",
-          "recommendedAction": "Check if the resource requires authentication or is private.",
-          "riskLevel": "High"
-        },
-        {
-          "docId": "OMG.OCL.2012",
-          "publisher": "OMG",
-          "field": "href",
-          "url": "https://www.omg.org/spec/OCL/2.3.1/PDF",
           "message": "Unreachable (403)",
           "explanation": "The server refused access to the URL.",
           "recommendedAction": "Check if the resource requires authentication or is private.",
@@ -9514,30 +9493,40 @@
           "riskLevel": "High"
         },
         {
-          "docId": "NIST.FIPS.140-2",
+          "docId": "NIST.FIPS.180-4",
           "publisher": "NIST",
           "field": "href",
-          "url": "https://doi.org/10.6028/NIST.FIPS.140-2",
+          "url": "https://doi.org/10.6028/NIST.FIPS.180-4",
           "message": "Unreachable (404)",
           "explanation": "The URL points to a resource that was not found (dead link).",
           "recommendedAction": "Double-check the URL or remove it if no longer valid.",
           "riskLevel": "High"
         },
         {
-          "docId": "NIST.FIPS.197-upd1",
+          "docId": "NIST.FIPS.186-4",
           "publisher": "NIST",
           "field": "href",
-          "url": "https://doi.org/10.6028/NIST.FIPS.197-upd1",
+          "url": "https://doi.org/10.6028/NIST.FIPS.186-4",
           "message": "Unreachable (404)",
           "explanation": "The URL points to a resource that was not found (dead link).",
           "recommendedAction": "Double-check the URL or remove it if no longer valid.",
           "riskLevel": "High"
         },
         {
-          "docId": "NIST.SP.800-38A",
+          "docId": "NIST.FIPS.197",
           "publisher": "NIST",
           "field": "href",
-          "url": "https://doi.org/10.6028/NIST.SP.800-38A",
+          "url": "https://doi.org/10.6028/NIST.FIPS.197",
+          "message": "Unreachable (404)",
+          "explanation": "The URL points to a resource that was not found (dead link).",
+          "recommendedAction": "Double-check the URL or remove it if no longer valid.",
+          "riskLevel": "High"
+        },
+        {
+          "docId": "NIST.SP.800-57pt1r5",
+          "publisher": "NIST",
+          "field": "href",
+          "url": "https://doi.org/10.6028/NIST.SP.800-57pt1r5",
           "message": "Unreachable (404)",
           "explanation": "The URL points to a resource that was not found (dead link).",
           "recommendedAction": "Double-check the URL or remove it if no longer valid.",
@@ -9824,90 +9813,6 @@
           "riskLevel": "High"
         }
       ],
-      "409": [
-        {
-          "docId": "10.5594-J03322",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/J03322",
-          "message": "Unreachable (409)",
-          "explanation": "Unknown error during URL resolution.",
-          "recommendedAction": "Manual investigation required.",
-          "riskLevel": "Unknown"
-        }
-      ],
-      "502": [
-        {
-          "docId": "10.5594-j18476b",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/j18476b",
-          "message": "Unreachable (502)",
-          "explanation": "Unknown error during URL resolution.",
-          "recommendedAction": "Manual investigation required.",
-          "riskLevel": "Unknown"
-        },
-        {
-          "docId": "10.5594-j18476k",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/j18476k",
-          "message": "Unreachable (502)",
-          "explanation": "Unknown error during URL resolution.",
-          "recommendedAction": "Manual investigation required.",
-          "riskLevel": "Unknown"
-        },
-        {
-          "docId": "10.5594-j18491a",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/j18491a",
-          "message": "Unreachable (502)",
-          "explanation": "Unknown error during URL resolution.",
-          "recommendedAction": "Manual investigation required.",
-          "riskLevel": "Unknown"
-        },
-        {
-          "docId": "10.5594-j18491i",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/j18491i",
-          "message": "Unreachable (502)",
-          "explanation": "Unknown error during URL resolution.",
-          "recommendedAction": "Manual investigation required.",
-          "riskLevel": "Unknown"
-        },
-        {
-          "docId": "10.5594-j18522c",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/j18522c",
-          "message": "Unreachable (502)",
-          "explanation": "Unknown error during URL resolution.",
-          "recommendedAction": "Manual investigation required.",
-          "riskLevel": "Unknown"
-        },
-        {
-          "docId": "10.5594-j18522i",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/j18522i",
-          "message": "Unreachable (502)",
-          "explanation": "Unknown error during URL resolution.",
-          "recommendedAction": "Manual investigation required.",
-          "riskLevel": "Unknown"
-        },
-        {
-          "docId": "10.5594-j18522l",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/j18522l",
-          "message": "Unreachable (502)",
-          "explanation": "Unknown error during URL resolution.",
-          "recommendedAction": "Manual investigation required.",
-          "riskLevel": "Unknown"
-        }
-      ],
       "530": [
         {
           "docId": "W3C.rddl.2002",
@@ -9930,92 +9835,36 @@
           "riskLevel": "Unknown"
         }
       ],
+      "ENETUNREACH": [
+        {
+          "docId": "AES-R2.2004",
+          "publisher": "AES",
+          "field": "href",
+          "url": "http://www.aes.org/publications/standards/search.cfm?docID=9",
+          "message": "Unreachable (ENETUNREACH)",
+          "explanation": "Unknown error during URL resolution.",
+          "recommendedAction": "Manual investigation required.",
+          "riskLevel": "Unknown"
+        }
+      ],
+      "ENOTFOUND": [
+        {
+          "docId": "ICAO.REF08-Doc9674",
+          "publisher": "International Civil Aviation Organization",
+          "field": "href",
+          "url": "https://www2023.icao.int/NACC/Documents/Meetings/2014/ECARAIM/REF08-Doc9674.pdf",
+          "message": "Unreachable (ENOTFOUND)",
+          "explanation": "DNS resolution failed. Host not found.",
+          "recommendedAction": "Check for typos or outdated domain.",
+          "riskLevel": "High"
+        }
+      ],
       "ECONNABORTED": [
-        {
-          "docId": "10.5594-J07139",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/J07139",
-          "message": "Unreachable (ECONNABORTED)",
-          "explanation": "Connection timed out.",
-          "recommendedAction": "Retry later or check the server’s responsiveness.",
-          "riskLevel": "Medium-High"
-        },
-        {
-          "docId": "10.5594-M001206",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/M001206",
-          "message": "Unreachable (ECONNABORTED)",
-          "explanation": "Connection timed out.",
-          "recommendedAction": "Retry later or check the server’s responsiveness.",
-          "riskLevel": "Medium-High"
-        },
-        {
-          "docId": "10.5594-j18476d",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/j18476d",
-          "message": "Unreachable (ECONNABORTED)",
-          "explanation": "Connection timed out.",
-          "recommendedAction": "Retry later or check the server’s responsiveness.",
-          "riskLevel": "Medium-High"
-        },
-        {
-          "docId": "10.5594-j18476e",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/j18476e",
-          "message": "Unreachable (ECONNABORTED)",
-          "explanation": "Connection timed out.",
-          "recommendedAction": "Retry later or check the server’s responsiveness.",
-          "riskLevel": "Medium-High"
-        },
-        {
-          "docId": "10.5594-j18476f",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/j18476f",
-          "message": "Unreachable (ECONNABORTED)",
-          "explanation": "Connection timed out.",
-          "recommendedAction": "Retry later or check the server’s responsiveness.",
-          "riskLevel": "Medium-High"
-        },
-        {
-          "docId": "10.5594-j18476h",
-          "publisher": "SMPTE",
-          "field": "href",
-          "url": "https://doi.org/10.5594/j18476h",
-          "message": "Unreachable (ECONNABORTED)",
-          "explanation": "Connection timed out.",
-          "recommendedAction": "Retry later or check the server’s responsiveness.",
-          "riskLevel": "Medium-High"
-        },
         {
           "docId": "JAES.v45-i6-456-466.199706",
           "publisher": "AES",
           "field": "href",
           "url": "https://secure.aes.org/forum/pubs/journal/?elib=7853",
-          "message": "Unreachable (ECONNABORTED)",
-          "explanation": "Connection timed out.",
-          "recommendedAction": "Retry later or check the server’s responsiveness.",
-          "riskLevel": "Medium-High"
-        },
-        {
-          "docId": "LOC.DWG",
-          "publisher": "Library of Congress",
-          "field": "href",
-          "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000445.shtml",
-          "message": "Unreachable (ECONNABORTED)",
-          "explanation": "Connection timed out.",
-          "recommendedAction": "Retry later or check the server’s responsiveness.",
-          "riskLevel": "Medium-High"
-        },
-        {
-          "docId": "LOC.VSDX",
-          "publisher": "Library of Congress",
-          "field": "href",
-          "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000021.shtml",
           "message": "Unreachable (ECONNABORTED)",
           "explanation": "Connection timed out.",
           "recommendedAction": "Retry later or check the server’s responsiveness.",
@@ -10032,76 +9881,244 @@
           "riskLevel": "Medium-High"
         },
         {
-          "docId": "NIST.SP.800-38F",
-          "publisher": "NIST",
+          "docId": "RFC1534",
+          "publisher": "IETF",
           "field": "href",
-          "url": "https://csrc.nist.gov/pubs/sp/800/38/f/final",
+          "url": "https://doi.org/10.17487/RFC1534",
           "message": "Unreachable (ECONNABORTED)",
           "explanation": "Connection timed out.",
           "recommendedAction": "Retry later or check the server’s responsiveness.",
           "riskLevel": "Medium-High"
         },
         {
-          "docId": "RFC1523",
+          "docId": "RFC1539",
           "publisher": "IETF",
           "field": "href",
-          "url": "https://doi.org/10.17487/RFC1523",
+          "url": "https://doi.org/10.17487/RFC1539",
           "message": "Unreachable (ECONNABORTED)",
           "explanation": "Connection timed out.",
           "recommendedAction": "Retry later or check the server’s responsiveness.",
           "riskLevel": "Medium-High"
         },
         {
-          "docId": "RFC7336",
+          "docId": "RFC1541",
           "publisher": "IETF",
           "field": "href",
-          "url": "https://doi.org/10.17487/RFC7336",
+          "url": "https://doi.org/10.17487/RFC1541",
           "message": "Unreachable (ECONNABORTED)",
           "explanation": "Connection timed out.",
           "recommendedAction": "Retry later or check the server’s responsiveness.",
           "riskLevel": "Medium-High"
         },
         {
-          "docId": "RFC7337",
+          "docId": "RFC1544",
           "publisher": "IETF",
           "field": "href",
-          "url": "https://doi.org/10.17487/RFC7337",
+          "url": "https://doi.org/10.17487/RFC1544",
           "message": "Unreachable (ECONNABORTED)",
           "explanation": "Connection timed out.",
           "recommendedAction": "Retry later or check the server’s responsiveness.",
           "riskLevel": "Medium-High"
         },
         {
-          "docId": "RFC7338",
+          "docId": "RFC1545",
           "publisher": "IETF",
           "field": "href",
-          "url": "https://doi.org/10.17487/RFC7338",
+          "url": "https://doi.org/10.17487/RFC1545",
           "message": "Unreachable (ECONNABORTED)",
           "explanation": "Connection timed out.",
           "recommendedAction": "Retry later or check the server’s responsiveness.",
           "riskLevel": "Medium-High"
         },
         {
-          "docId": "RFC734",
+          "docId": "RFC1547",
           "publisher": "IETF",
           "field": "href",
-          "url": "https://doi.org/10.17487/RFC734",
+          "url": "https://doi.org/10.17487/RFC1547",
           "message": "Unreachable (ECONNABORTED)",
           "explanation": "Connection timed out.",
           "recommendedAction": "Retry later or check the server’s responsiveness.",
           "riskLevel": "Medium-High"
-        }
-      ],
-      "ENOTFOUND": [
+        },
         {
-          "docId": "ICAO.REF08-Doc9674",
-          "publisher": "International Civil Aviation Organization",
+          "docId": "RFC1548",
+          "publisher": "IETF",
           "field": "href",
-          "url": "https://www2023.icao.int/NACC/Documents/Meetings/2014/ECARAIM/REF08-Doc9674.pdf",
-          "message": "Unreachable (ENOTFOUND)",
-          "explanation": "DNS resolution failed. Host not found.",
-          "recommendedAction": "Check for typos or outdated domain.",
-          "riskLevel": "High"
+          "url": "https://doi.org/10.17487/RFC1548",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1549",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1549",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1552",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1552",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1554",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1554",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1555",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1555",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1556",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1556",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1558",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1558",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1559",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1559",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1560",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1560",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1561",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1561",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1562",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1562",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1563",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1563",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1565",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1565",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1566",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1566",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1567",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1567",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1568",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1568",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1571",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1571",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
+        },
+        {
+          "docId": "RFC1572",
+          "publisher": "IETF",
+          "field": "href",
+          "url": "https://doi.org/10.17487/RFC1572",
+          "message": "Unreachable (ECONNABORTED)",
+          "explanation": "Connection timed out.",
+          "recommendedAction": "Retry later or check the server’s responsiveness.",
+          "riskLevel": "Medium-High"
         }
       ],
       "ERR_FR_TOO_MANY_REDIRECTS": [
@@ -10225,7 +10242,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18229",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309479/;jsessionid=EB6C8CA426D3A0CDD44FE1C77D1632B4",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309479/;jsessionid=0D75DC26B1003CE92AF40EAF0FF8DBEE",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309479/;jsessionid=519281B1467EC0F5B193654D63A1A427",
           "message": "resolved url mismatch"
@@ -10235,7 +10252,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18229C1",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309476/;jsessionid=599B4BB1D7B14CB1D50D96D487BE1AF6",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309476/;jsessionid=3230DBC9A471F9112FC73FFB4AD8356E",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309476/;jsessionid=78A4124B12B4D56A25FCC4151B44CAFC",
           "message": "resolved url mismatch"
@@ -10245,7 +10262,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18229IIA",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309477/;jsessionid=23906F12CB0C1FD2C72ACF3AE2E544D3",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309477/;jsessionid=E779D78B0ACFB1D5E24AFFC726609515",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309477/;jsessionid=B0B099545FEAB76D56D72F03E80B69EB",
           "message": "resolved url mismatch"
@@ -10255,7 +10272,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18229IVIA",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309478/;jsessionid=C00884A9D2916F0F8ACBBC9B76FA4C3A",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309478/;jsessionid=BD5CDD466A82EBA051106E31B819C8F6",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309478/;jsessionid=0141B77C76E867C62B8D74FEA42ED1BE",
           "message": "resolved url mismatch"
@@ -10265,7 +10282,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18230",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309480/;jsessionid=13BE32EC58F001A4CC731E38C9FA37FA",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309480/;jsessionid=9BCF0469F8E52B415C4107B360CC69F8",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309480/;jsessionid=ACC5B57BCEE14468AA3EFDEACF862654",
           "message": "resolved url mismatch"
@@ -10275,7 +10292,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18231",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309481/;jsessionid=D47F2FD6CED5DCD392E99AD8E26BE082",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309481/;jsessionid=14E6C006DCBF5D57711F328D3932D211",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309481/;jsessionid=CEAC86F2FE5F45FBEF43A22DB1ECACA9",
           "message": "resolved url mismatch"
@@ -10285,7 +10302,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18232",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309482/;jsessionid=3544CBC2A8F39FFD682DE67B4129995E",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309482/;jsessionid=306DFAA628F7F22270D4BDD7A9D68FD4",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309482/;jsessionid=D122A4ACC83B6D20A9E528E10AC5F141",
           "message": "resolved url mismatch"
@@ -10295,7 +10312,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18233",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309483/;jsessionid=79C932EDF92C254ABAF5FE64A2A79B43",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309483/;jsessionid=59026A5071B86E279E983B907A3897FF",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309483/;jsessionid=A43841DD023F5694D7B49656954CD845",
           "message": "resolved url mismatch"
@@ -10305,7 +10322,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18234",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309484/;jsessionid=3F627182DEC448A32EF97BFB5E98F4E0",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309484/;jsessionid=4F6047F9C2FF2F49DD55EC5CF5F2BB7E",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309484/;jsessionid=83AF637A2A267ED92155726804E3889F",
           "message": "resolved url mismatch"
@@ -10315,7 +10332,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18235",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309485/;jsessionid=DCCCB2C36E6E0CA7057A5C69FD2F5207",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309485/;jsessionid=0507C90DCFD3062D18E856D1E83121DE",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309485/;jsessionid=E9C169F0C2BF7DF2A445205864E97291",
           "message": "resolved url mismatch"
@@ -10325,7 +10342,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18236",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309486/;jsessionid=9FF1A87EAEF5031FF6B3D60FBC79E6F5",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309486/;jsessionid=68D76D5B3B2274A7B99F7E61EB223DA8",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309486/;jsessionid=21D5DF898EDD02FD52B6883A14238E65",
           "message": "resolved url mismatch"
@@ -10335,7 +10352,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18237",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309487/;jsessionid=49BF1C1BB94DF19783CE51C4A1FE4D57",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309487/;jsessionid=12AFCB790C7859A835087EF245764614",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309487/;jsessionid=9FC5443EF70DC3C8EB78D523A1629C16",
           "message": "resolved url mismatch"
@@ -10345,7 +10362,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18238",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309488/;jsessionid=26329702807EAF59DA66D2EA60407C49",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309488/;jsessionid=AD678818265A34F9714933BD49437804",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309488/;jsessionid=0DF0D588DD81489B41F09098F62CFF3D",
           "message": "resolved url mismatch"
@@ -10355,7 +10372,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18239",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309489/;jsessionid=0505CD0ED567840F4A3EF8D96F0AA08C",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309489/;jsessionid=121FD1EE99E4C87C6B71161708D6740E",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309489/;jsessionid=EF10C774A3AF329F480342E7F59883CC",
           "message": "resolved url mismatch"
@@ -10365,7 +10382,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18240",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309490/;jsessionid=D42B056306E787F70708E475EBB38314",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309490/;jsessionid=89CE49E3C02495146D4E0F6FFDC32949",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309490/;jsessionid=3A9DC01A1AD39CA36399D0838690D6E6",
           "message": "resolved url mismatch"
@@ -10375,7 +10392,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18241",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309491/;jsessionid=D7F484EC62681949E546B289C57CCC44",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309491/;jsessionid=650F21671FE7298DBB744093CCF6DB63",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309491/;jsessionid=694D291F84C92F688DE5EEFA4D50D29A",
           "message": "resolved url mismatch"
@@ -10385,7 +10402,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18242",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309492/;jsessionid=FCA0539350574099A864A43764DB1C93",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309492/;jsessionid=EB617025A6EE83796581FCC721EB6444",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309492/;jsessionid=888037770AB76E05DDC60CCA4E6EF29D",
           "message": "resolved url mismatch"
@@ -10395,7 +10412,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18243",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309493/;jsessionid=C35772F3D5621CBC7604E2470C3BACD2",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309493/;jsessionid=C7A74E9A27D3C47F62937ADFB2D7AB76",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309493/;jsessionid=94D851BB1412C0F41FE6E464F95CD236",
           "message": "resolved url mismatch"
@@ -10405,7 +10422,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18244",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309494/;jsessionid=8AD5EF82857CFE55246239D44B585F49",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309494/;jsessionid=FB84167EA8B29F27595168324539B8DC",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309494/;jsessionid=59217C3722D009FAB167842A9E9530EC",
           "message": "resolved url mismatch"
@@ -10415,7 +10432,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18245",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309495/;jsessionid=B48A449074E266F94EE74A403640DC2F",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309495/;jsessionid=40F6FF39CC43506C082EABA01A314F75",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309495/;jsessionid=CB9030CF574C3624C476CD806E6F6444",
           "message": "resolved url mismatch"
@@ -10425,7 +10442,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18246",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309496/;jsessionid=F4118798984AD3CC784CCCC92E2C635F",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309496/;jsessionid=E60802D2D6AA760780A1843A44182593",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309496/;jsessionid=538E199F5DC38A6030A30B0B316376D3",
           "message": "resolved url mismatch"
@@ -10435,7 +10452,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18247",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309497/;jsessionid=578B02A7B938E7D59D7E43632A92D0C0",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309497/;jsessionid=855350077D2CB8884C4C10F5721F10D2",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309497/;jsessionid=ABEA0534D2FB61C917CF2447B586E05D",
           "message": "resolved url mismatch"
@@ -10445,7 +10462,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18248",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309498/;jsessionid=62D23ACCFD1A6497FE6320E6D945FD04",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309498/;jsessionid=5BB9477E632D3F57530284D65F709252",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309498/;jsessionid=BF91F9C404A7C2D52352FDAFDE797182",
           "message": "resolved url mismatch"
@@ -10455,7 +10472,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18249",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309500/;jsessionid=B74BF8E6FB37283F67C2D201ADC16051",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309500/;jsessionid=58A1C380C538601E13D7768B8AEE3464",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309500/;jsessionid=FCB38B3FD6AD77174D5B2833C68DBD24",
           "message": "resolved url mismatch"
@@ -10465,7 +10482,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18250",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309501/;jsessionid=209413A5D33A46B6B62BDD121FF39FC8",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309501/;jsessionid=48986A3A5F0327EEA071911050C20F11",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309501/;jsessionid=8BEF3F7093E4541B0DEED41A63B1A43E",
           "message": "resolved url mismatch"
@@ -10475,7 +10492,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18251",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309502/;jsessionid=F3EBAC72E361E3C2B840C560D44F9AAA",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309502/;jsessionid=7F7A85F2B4EE89AF9497D7093F136B5D",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309502/;jsessionid=875F9D72724C465DD62D7A30504B2E7C",
           "message": "resolved url mismatch"
@@ -10485,7 +10502,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18252",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309503/;jsessionid=9B6E591FE2F729A71274E3E019EDFFAD",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309503/;jsessionid=1E4E0481B4420D112D3B7EB7E548995A",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309503/;jsessionid=2CC5E8B02A99DB28304B4FCD2E9C0E57",
           "message": "resolved url mismatch"
@@ -10495,7 +10512,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18253",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309504/;jsessionid=DC43E666E75A934EC099F429374E158D",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309504/;jsessionid=5BA87FBE4F91E87C3F0006206971E8B0",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309504/;jsessionid=120DB1705196C8C1D2B7EE1B48498670",
           "message": "resolved url mismatch"
@@ -10505,7 +10522,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18254",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309505/;jsessionid=A67C5D2FDDE38F9CD2C3929273C1DBDF",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309505/;jsessionid=F14888F7ED6FFB37ED205B2B80E88166",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309505/;jsessionid=7AE9B92F80A1F7CF352578CE08A7AB20",
           "message": "resolved url mismatch"
@@ -10515,7 +10532,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18255",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309499/;jsessionid=268C107367E744A32AA4A1521EA344F9",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309499/;jsessionid=CCC182C75ACC401C9054B13A4DF75747",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309499/;jsessionid=13C4F16EFC9032CF22F8BFA02BEAC35D",
           "message": "resolved url mismatch"
@@ -10525,7 +10542,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18256",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309506/;jsessionid=261261F7E87832B32557A4F2F977D256",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309506/;jsessionid=677D0DD275E3467399EA209FFA6B598C",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309506/;jsessionid=217513A2CFDE95DF1F23C97F6534C2FD",
           "message": "resolved url mismatch"
@@ -10535,7 +10552,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18257",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309507/;jsessionid=ACFABD3E5926DAA5C660D577C58C2F03",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309507/;jsessionid=5E560B07F294529C907D36AE80B93C8E",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309507/;jsessionid=C2A623D3892C9D8647847B2C6DF09619",
           "message": "resolved url mismatch"
@@ -10545,7 +10562,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18258",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309508/;jsessionid=C0084028F8C6F8D84D54F00C4645E587",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309508/;jsessionid=BD50AE69D58939E80C87E93CD06E86DA",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309508/;jsessionid=01DD36DE72F5AD70908E3520C7C3ED13",
           "message": "resolved url mismatch"
@@ -10555,7 +10572,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18259",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309509/;jsessionid=9BD8533E05800E5483910FD8E89A65FD",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309509/;jsessionid=52095D3F56F6992D7B16BA7052FA99A3",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309509/;jsessionid=02BDC0C65F130AA193E79D6220DF2FA2",
           "message": "resolved url mismatch"
@@ -10565,7 +10582,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18260",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309510/;jsessionid=5FEF08759D6C6DE6F52AD4CEA6F22F27",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309510/;jsessionid=C6056F9AACB556A0997167FC5FB13F25",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309510/;jsessionid=40F0A4FDBDE6B6C85DF803CCD7E359EA",
           "message": "resolved url mismatch"
@@ -10575,7 +10592,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18261",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309511/;jsessionid=6E6C044DFB02F22FCA8DE8012F3F3FDE",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309511/;jsessionid=27CD63EFE1D7927B62B9B1745CC10969",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309511/;jsessionid=84DE19B2D38A3A5EB790B1012510F012",
           "message": "resolved url mismatch"
@@ -10585,7 +10602,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18262",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309512/;jsessionid=CB81AC083C13B1BD566DCA9EF31786EF",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309512/;jsessionid=9230493A7A578C154FE5E253B3222AD1",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309512/;jsessionid=DA6B3E71DF05F56F31F57952727D6618",
           "message": "resolved url mismatch"
@@ -10595,7 +10612,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18263",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309513/;jsessionid=F963D7D244C98FA6A49094E7E4628B2F",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309513/;jsessionid=7201F138BDF8B1971FCA111E06ECCF4D",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309513/;jsessionid=3FA1063ED96C998E67C4BDE4E26E8CB4",
           "message": "resolved url mismatch"
@@ -10605,7 +10622,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18264",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309514/;jsessionid=5A77888222DD830F96F5A201EB7750C6",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309514/;jsessionid=4CDDA24F4064669DF2DF9CE37CCEACDA",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309514/;jsessionid=4EDB49E096A345C34D8B19544213E7AB",
           "message": "resolved url mismatch"
@@ -10615,7 +10632,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18265",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309515/;jsessionid=B980C2FDB0A6EAD7514A2E26171B194C",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309515/;jsessionid=6E75029E22F61D4656D937991F25E507",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309515/;jsessionid=6BF53BBCC5966071E2FFF13380C9DBB8",
           "message": "resolved url mismatch"
@@ -10625,7 +10642,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18266",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309516/;jsessionid=7359571A0D19B4D01F58321F7F1A7007",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309516/;jsessionid=D42761BBB8043C6249F238C2513DB363",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309516/;jsessionid=27AAE41D0FDAD0C2B3B2EAFEDECA4FC2",
           "message": "resolved url mismatch"
@@ -10635,7 +10652,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18267",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309517/;jsessionid=A6D5698A42FEEF61D0D25F77190A885D",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309517/;jsessionid=11C37BD3B9EB35627CE4A3BC83F1AFD8",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309517/;jsessionid=F436CF8B3E29650BE72955C091679F53",
           "message": "resolved url mismatch"
@@ -10645,7 +10662,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/J18268",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309518/;jsessionid=5415151D5BB0FDA3DC1EACFE64944FAB",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7309518/;jsessionid=93687B0F2E87156DF14CD16D2C5B6DBD",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7309518/;jsessionid=29D0E830E3DAD041D10B2845FD793182",
           "message": "resolved url mismatch"
@@ -10655,9 +10672,19 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18476a",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271854/;jsessionid=EE7C2442681457F2853B4E3652A7E8D9",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271854/;jsessionid=7C1B6F72549281EB14F2EF4EB6D2F89E",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271854/;jsessionid=955BA14112537F746E0C94BDCE5BC2DA",
+          "message": "resolved url mismatch"
+        },
+        {
+          "docId": "10.5594-j18476b",
+          "publisher": "SMPTE",
+          "field": "href",
+          "url": "https://doi.org/10.5594/j18476b",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271855/;jsessionid=517440C41E56333130F945EA8783F278",
+          "resolvedField": "resolvedHref",
+          "expectedResolved": "https://ieeexplore.ieee.org/document/7271855/;jsessionid=FDA75D04FB105982DD34DC4219FEC5FF",
           "message": "resolved url mismatch"
         },
         {
@@ -10665,9 +10692,39 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18476c",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271856/;jsessionid=94492404ADD66FCCB55BC87FD5F4EE44",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271856/;jsessionid=E1B82D3E245482EF6DF1DE12E960D73F",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271856/;jsessionid=7785D620111F0877C54DB6DFFDA6A462",
+          "message": "resolved url mismatch"
+        },
+        {
+          "docId": "10.5594-j18476d",
+          "publisher": "SMPTE",
+          "field": "href",
+          "url": "https://doi.org/10.5594/j18476d",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271857/;jsessionid=795E4AC01FB3D5F6FA2535D0531FDB2B",
+          "resolvedField": "resolvedHref",
+          "expectedResolved": "https://ieeexplore.ieee.org/document/7271857/;jsessionid=8C0582D373BDA6290ED45D58F25DE8E3",
+          "message": "resolved url mismatch"
+        },
+        {
+          "docId": "10.5594-j18476e",
+          "publisher": "SMPTE",
+          "field": "href",
+          "url": "https://doi.org/10.5594/j18476e",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271858/;jsessionid=C86800357A441DDFA3A481172BF3605B",
+          "resolvedField": "resolvedHref",
+          "expectedResolved": "https://ieeexplore.ieee.org/document/7271858/;jsessionid=C1CFB5ACC487A7F3D557415D9DCB8C1E",
+          "message": "resolved url mismatch"
+        },
+        {
+          "docId": "10.5594-j18476f",
+          "publisher": "SMPTE",
+          "field": "href",
+          "url": "https://doi.org/10.5594/j18476f",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271859/;jsessionid=390DD4C09E71EED3DFD9209E61E33470",
+          "resolvedField": "resolvedHref",
+          "expectedResolved": "https://ieeexplore.ieee.org/document/7271859/;jsessionid=C7B02CB79EB5FFF1F2AB380E21824B5C",
           "message": "resolved url mismatch"
         },
         {
@@ -10675,9 +10732,19 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18476g",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271866/;jsessionid=A812165576EDD42F4C98F38ACA4CBA64",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271866/;jsessionid=7BCC3CFEA255BBDE712AC3E09D58C70B",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271866/;jsessionid=B0FE00F967AD6E61E489C6FCB610F659",
+          "message": "resolved url mismatch"
+        },
+        {
+          "docId": "10.5594-j18476h",
+          "publisher": "SMPTE",
+          "field": "href",
+          "url": "https://doi.org/10.5594/j18476h",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271867/;jsessionid=B418F0C5A4224C6EE598EB030870B5A4",
+          "resolvedField": "resolvedHref",
+          "expectedResolved": "https://ieeexplore.ieee.org/document/7271867/;jsessionid=49D6342620F0F2AB254081176ABF4C83",
           "message": "resolved url mismatch"
         },
         {
@@ -10685,7 +10752,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18476i",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271878/;jsessionid=5183CCDFA4CE9E9B6CAB411762A00AED",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271878/;jsessionid=30A2436B7A66E8DE11E4F03D4547FEAF",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271878/;jsessionid=D2F50556A8B4D497BA5754F4E3422F36",
           "message": "resolved url mismatch"
@@ -10695,9 +10762,19 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18476j",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271879/;jsessionid=D0596E11E1B587006440A3C4B2FD576A",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271879/;jsessionid=331BF8C749E4C38D172EE9112312800C",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271879/;jsessionid=E464276160382A68016CCAC20FF6E019",
+          "message": "resolved url mismatch"
+        },
+        {
+          "docId": "10.5594-j18476k",
+          "publisher": "SMPTE",
+          "field": "href",
+          "url": "https://doi.org/10.5594/j18476k",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271880/;jsessionid=136F77776DA531F45419DA4457B972D8",
+          "resolvedField": "resolvedHref",
+          "expectedResolved": "https://ieeexplore.ieee.org/document/7271880/;jsessionid=D811919413C744B6C58144C0C69A81AF",
           "message": "resolved url mismatch"
         },
         {
@@ -10705,9 +10782,19 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18476l",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271881/;jsessionid=D0F670DB58B865F232C6EC1667C60476",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271881/;jsessionid=F921D986AD013B1A054D918D1A92BF0F",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271881/;jsessionid=8B506DECE09725F1F13AD957C69F07B3",
+          "message": "resolved url mismatch"
+        },
+        {
+          "docId": "10.5594-j18491a",
+          "publisher": "SMPTE",
+          "field": "href",
+          "url": "https://doi.org/10.5594/j18491a",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271837/;jsessionid=27DC58777E532578DE4B39112D0FB246",
+          "resolvedField": "resolvedHref",
+          "expectedResolved": "https://ieeexplore.ieee.org/document/7271837/;jsessionid=86AF89F31CD09F2EE48A8DE292998B21",
           "message": "resolved url mismatch"
         },
         {
@@ -10715,7 +10802,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18491b",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271838/;jsessionid=68841B5BF7CC37110F06BF5376241779",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271838/;jsessionid=9A5A27AFC7A8AFDCF46C0062CD93FA36",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271838/;jsessionid=6826EB554F03AB9BB537C9CFF50ECEE1",
           "message": "resolved url mismatch"
@@ -10725,7 +10812,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18491c",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271839/;jsessionid=0F6F9BD32A9C0F459C37E5EACD92E03D",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271839/;jsessionid=04C2A2FE9D58C533FE6BA2F862304E1F",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271839/;jsessionid=893DEDA1E92FD77B29440301D856F1B3",
           "message": "resolved url mismatch"
@@ -10735,7 +10822,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18491d",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271840/;jsessionid=00EBA576C95E57F223E2AF1309A1110B",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271840/;jsessionid=CC17397DFF15A9233B269F28B1A6D744",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271840/;jsessionid=FEA10D9B5D0CDDA366A4B1C9E817AAE2",
           "message": "resolved url mismatch"
@@ -10745,7 +10832,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18491e",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271846/;jsessionid=5176409112CD62C70EA875900C36E4A3",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271846/;jsessionid=31CF9FDAD7C859DC9D5DC33ADCC6C724",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271846/;jsessionid=83171B6FACAB02C6ED2F6B04EA8DD4CC",
           "message": "resolved url mismatch"
@@ -10755,7 +10842,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18491f",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271847/;jsessionid=48066E2F6D49DB11DB3418CE353D7D7D",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271847/;jsessionid=A30097B56103B55A570749866E97188D",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271847/;jsessionid=DB0CC25ED6AEEAEA12C4D4B19B3EB8CA",
           "message": "resolved url mismatch"
@@ -10765,7 +10852,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18491g",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271897/;jsessionid=E91CD84EE9565F8CE548AF5231BCB22E",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271897/;jsessionid=A5CCFE99335C4738F6AA6FF432D96033",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271897/;jsessionid=974C450BD0CF27D488238A10AB46DBA6",
           "message": "resolved url mismatch"
@@ -10775,9 +10862,19 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18491h",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271898/;jsessionid=2955F41617F8AFBC453E3732217315F5",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271898/;jsessionid=4AC8513569A78E59B2981ACCBAC4D277",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271898/;jsessionid=792AD17EF3F88B9AFAB49DBB0F8B35C3",
+          "message": "resolved url mismatch"
+        },
+        {
+          "docId": "10.5594-j18491i",
+          "publisher": "SMPTE",
+          "field": "href",
+          "url": "https://doi.org/10.5594/j18491i",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271899/;jsessionid=9C9E214F74DF75DF349A791A8CA0BE25",
+          "resolvedField": "resolvedHref",
+          "expectedResolved": "https://ieeexplore.ieee.org/document/7271899/;jsessionid=51BA18EA0EA5B2ABB11D429EED62E0D0",
           "message": "resolved url mismatch"
         },
         {
@@ -10785,7 +10882,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18491j",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271900/;jsessionid=34969768176CE3412EDBCF7A4EA67E96",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271900/;jsessionid=A485F4E61F55D6947C5F3D0FC6CB2877",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271900/;jsessionid=858A5C845446B8E436FC810D11E32F58",
           "message": "resolved url mismatch"
@@ -10795,7 +10892,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18491k",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271901/;jsessionid=F026995230764F38867FAE7A27723642",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271901/;jsessionid=C86BCC92E86BD00DF14F5D99CA403205",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271901/;jsessionid=01712D755D8023B2648A8FE34A962DB0",
           "message": "resolved url mismatch"
@@ -10805,7 +10902,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18506a",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271903/;jsessionid=6BB18A0FD6289FBF42090B8EB6D24B48",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271903/;jsessionid=CB43BB7BBBC89710E2C06F8D9064CB75",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271903/;jsessionid=2CF0789760C956B5A184C2D9BA2B2A27",
           "message": "resolved url mismatch"
@@ -10815,7 +10912,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18506b",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271904/;jsessionid=2E46DC6E791C81492541E2895206079F",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271904/;jsessionid=A0D7250E18B0DCC8A2F5BD38596D35A2",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271904/;jsessionid=EFD8BB254860DC008B7DBAA9E8242FDD",
           "message": "resolved url mismatch"
@@ -10825,7 +10922,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18506c",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271905/;jsessionid=6B931BCA72EE38617F4816F5D3EF9994",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271905/;jsessionid=0076EE9DA4DAB2D73BF39B6BE48FC610",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271905/;jsessionid=7FC080C4D909E0FD291BDAAA4EB5B8C5",
           "message": "resolved url mismatch"
@@ -10835,7 +10932,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18506d",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271906/;jsessionid=02BDF5F2031FC5863CA65B6D974DA43E",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271906/;jsessionid=0BB90690E2E77A114970771007605ECD",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271906/;jsessionid=19D7D5ED21F73CF56AA64B4A2BD75D52",
           "message": "resolved url mismatch"
@@ -10845,7 +10942,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18506e",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271910/;jsessionid=12D22256757DF61996AC45E476159A06",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271910/;jsessionid=8B56C7E21F754B1BE810D72AB6AD5654",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271910/;jsessionid=5F538A19B367E4DE2795E3825CAA445D",
           "message": "resolved url mismatch"
@@ -10855,7 +10952,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18506f",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271911/;jsessionid=3C50610EA795CAD818080B9DCDFBA08A",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271911/;jsessionid=AC6FFF914A17601E1CD9E2298AC4704A",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271911/;jsessionid=FD50A368B6A3CAD02470DAAA7C22F4D4",
           "message": "resolved url mismatch"
@@ -10865,7 +10962,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18506g",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271912/;jsessionid=4B5F58F78DE916CD550DEB8B4D0F82F3",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271912/;jsessionid=9ECD812DC8BB52BAC5196426E0344B60",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271912/;jsessionid=0E616DDA47C10AC2D5F85574920C8B3E",
           "message": "resolved url mismatch"
@@ -10875,7 +10972,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18506h",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271925/;jsessionid=9C3A1DC9A05D16CE53C69B09F576FFFB",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271925/;jsessionid=253E32736936451FBA9950D59FE3A325",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271925/;jsessionid=9BD20D30CC733E022880DD290C584347",
           "message": "resolved url mismatch"
@@ -10885,7 +10982,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18506i",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271926/;jsessionid=2D584770105B85F0E82E9D19A445F261",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271926/;jsessionid=6A55A137FF5128933F0646857D6F1A68",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271926/;jsessionid=4EB4543A074F2C3207842A8607B8EFD4",
           "message": "resolved url mismatch"
@@ -10895,7 +10992,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18506j",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271920/;jsessionid=952AAB35175D620BB9A8AE8585BE949F",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271920/;jsessionid=1E05881AA93DD344797A28E762099DCA",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271920/;jsessionid=DB1481BD37E11F171084185E4A431789",
           "message": "resolved url mismatch"
@@ -10905,7 +11002,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18522a",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271951/;jsessionid=A023C48713212A9BFBD54C3C363101F5",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271951/;jsessionid=73F6B13AFD55D671EF6D775AFAEE7ACC",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271951/;jsessionid=00067D8BC5390AF31072D22BF5444177",
           "message": "resolved url mismatch"
@@ -10915,9 +11012,19 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18522b",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271952/;jsessionid=415687D8D2B1C67CFD910BA5FCBC5FB5",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271952/;jsessionid=289106E18C4A4E3D9DA671BD1330804A",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271952/;jsessionid=6878C9AC06822EC4D34D20A401A229AE",
+          "message": "resolved url mismatch"
+        },
+        {
+          "docId": "10.5594-j18522c",
+          "publisher": "SMPTE",
+          "field": "href",
+          "url": "https://doi.org/10.5594/j18522c",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271953/;jsessionid=D027DC289642EA2C13ADFD2394B73FBE",
+          "resolvedField": "resolvedHref",
+          "expectedResolved": "https://ieeexplore.ieee.org/document/7271953/;jsessionid=5F2D2D148D0C8C2C74BD8B0E10E3216B",
           "message": "resolved url mismatch"
         },
         {
@@ -10925,7 +11032,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18522d",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271954/;jsessionid=BF2B57153AFA7950C0988F760BABBE04",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271954/;jsessionid=4FE50197E37527A41BF40F29FD7BB481",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271954/;jsessionid=BEC7C3DB1112ACD43EDACD42E785B5C2",
           "message": "resolved url mismatch"
@@ -10935,7 +11042,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18522e",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271955/;jsessionid=0E1291013A7EB15FF837D99A3B87E90E",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271955/;jsessionid=FD8502222C0AE5903A7F6DC0B0CAB574",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271955/;jsessionid=19274812BAE6ADE53319466855808BBC",
           "message": "resolved url mismatch"
@@ -10945,7 +11052,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18522f",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271959/;jsessionid=A5B0B9A05D3A80229F68E186E9C56C3B",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271959/;jsessionid=98E0FE0C5E79BB5BD510AD8E47781852",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271959/;jsessionid=502B51E07946DE4C09068D27BCC42B58",
           "message": "resolved url mismatch"
@@ -10955,7 +11062,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18522g",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271960/;jsessionid=1047FB39E4EF469E73ABF767B7E2BCFC",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271960/;jsessionid=5692EAE42500AB01B8748BAB105C092D",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271960/;jsessionid=FBE53AAF903AFB8F096893F7AF09F612",
           "message": "resolved url mismatch"
@@ -10965,9 +11072,19 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18522h",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271961/;jsessionid=18FF9D2C4275BF700038D5BA4111E7D0",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271961/;jsessionid=5BDFE788E114CB77D7366EE8AE07A1ED",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271961/;jsessionid=B6D444EC55CD5371118E7BD75510A03F",
+          "message": "resolved url mismatch"
+        },
+        {
+          "docId": "10.5594-j18522i",
+          "publisher": "SMPTE",
+          "field": "href",
+          "url": "https://doi.org/10.5594/j18522i",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271962/;jsessionid=CA1B6287037DB983420B426C9DBA6F59",
+          "resolvedField": "resolvedHref",
+          "expectedResolved": "https://ieeexplore.ieee.org/document/7271962/;jsessionid=671E83B54A6AE49C3D96ED566D5B65D4",
           "message": "resolved url mismatch"
         },
         {
@@ -10975,7 +11092,7 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18522j",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271976/;jsessionid=B2FBF0DA2B6FE9D8906750B413B857FB",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271976/;jsessionid=B83C53B171F51A8D0963F2C16494793F",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271976/;jsessionid=D34F9BD66156E30BE1128E3B53148DF6",
           "message": "resolved url mismatch"
@@ -10985,9 +11102,19 @@
           "publisher": "SMPTE",
           "field": "href",
           "url": "https://doi.org/10.5594/j18522k",
-          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271977/;jsessionid=8DE948687596DE6C7110561085129794",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271977/;jsessionid=FCD3BB80D5551811D7EA1F2289BE6222",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://ieeexplore.ieee.org/document/7271977/;jsessionid=7E4DF6F99440ED370FFF0EF81EDBD929",
+          "message": "resolved url mismatch"
+        },
+        {
+          "docId": "10.5594-j18522l",
+          "publisher": "SMPTE",
+          "field": "href",
+          "url": "https://doi.org/10.5594/j18522l",
+          "resolvedUrl": "https://ieeexplore.ieee.org/document/7271971/;jsessionid=EDD150263D0836453E5EF64683995B04",
+          "resolvedField": "resolvedHref",
+          "expectedResolved": "https://ieeexplore.ieee.org/document/7271971/;jsessionid=6BD3975C9F5160E80104F1B58D724B93",
           "message": "resolved url mismatch"
         },
         {
@@ -11088,16 +11215,6 @@
           "resolvedUrl": "https://www.isdcf.com/dcnc/",
           "resolvedField": "resolvedHref",
           "expectedResolved": "https://registry-page.isdcf.com/",
-          "message": "resolved url mismatch"
-        },
-        {
-          "docId": "JOSA.4.000420",
-          "publisher": "Optical Society of America",
-          "field": "href",
-          "url": "https://doi.org/10.1364/JOSA.4.000420",
-          "resolvedUrl": "https://validate.perfdrive.com/?ssa=26980e60-3744-f6e9-753c-c70307550c86&ssb=84603241722&ssc=https%3A%2F%2Fopg.optica.org%2Fjosa%2Fabstract.cfm%3Furi%3Djosa-4-6-420&ssi=9a22ae57-d3hy-ed51-e7e0-e664ba20fa58&ssk=botmanager_support@radware.com&ssm=76216782158680184100076844871163&ssn=bcbeda7451a931ce6e9374a2257cafb03faa90c6924f-e31e-ea95-14f6a4&sso=9a85195-11ad-8fddfadd57c21ac208ebf16dc05f2202a63857b16b5dffca&ssp=67087058221797354685179736584568827&ssq=03354118580631213797185806628676172850979&ssr=NDAuNzUuMTUyLjE4MQ==&sst=axios%2F1.20.0&ssv=&ssw=",
-          "resolvedField": "resolvedHref",
-          "expectedResolved": "https://opg.optica.org/josa/abstract.cfm?uri=josa-4-6-420",
           "message": "resolved url mismatch"
         },
         {
@@ -11728,7 +11845,7 @@
           "docId": "10.5594-J18229",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309479/;jsessionid=EB6C8CA426D3A0CDD44FE1C77D1632B4",
+          "actual": "https://ieeexplore.ieee.org/document/7309479/;jsessionid=0D75DC26B1003CE92AF40EAF0FF8DBEE",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11736,7 +11853,7 @@
           "docId": "10.5594-J18229C1",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309476/;jsessionid=599B4BB1D7B14CB1D50D96D487BE1AF6",
+          "actual": "https://ieeexplore.ieee.org/document/7309476/;jsessionid=3230DBC9A471F9112FC73FFB4AD8356E",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11744,7 +11861,7 @@
           "docId": "10.5594-J18229IIA",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309477/;jsessionid=23906F12CB0C1FD2C72ACF3AE2E544D3",
+          "actual": "https://ieeexplore.ieee.org/document/7309477/;jsessionid=E779D78B0ACFB1D5E24AFFC726609515",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11752,7 +11869,7 @@
           "docId": "10.5594-J18229IVIA",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309478/;jsessionid=C00884A9D2916F0F8ACBBC9B76FA4C3A",
+          "actual": "https://ieeexplore.ieee.org/document/7309478/;jsessionid=BD5CDD466A82EBA051106E31B819C8F6",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11760,7 +11877,7 @@
           "docId": "10.5594-J18230",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309480/;jsessionid=13BE32EC58F001A4CC731E38C9FA37FA",
+          "actual": "https://ieeexplore.ieee.org/document/7309480/;jsessionid=9BCF0469F8E52B415C4107B360CC69F8",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11768,7 +11885,7 @@
           "docId": "10.5594-J18231",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309481/;jsessionid=D47F2FD6CED5DCD392E99AD8E26BE082",
+          "actual": "https://ieeexplore.ieee.org/document/7309481/;jsessionid=14E6C006DCBF5D57711F328D3932D211",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11776,7 +11893,7 @@
           "docId": "10.5594-J18232",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309482/;jsessionid=3544CBC2A8F39FFD682DE67B4129995E",
+          "actual": "https://ieeexplore.ieee.org/document/7309482/;jsessionid=306DFAA628F7F22270D4BDD7A9D68FD4",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11784,7 +11901,7 @@
           "docId": "10.5594-J18233",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309483/;jsessionid=79C932EDF92C254ABAF5FE64A2A79B43",
+          "actual": "https://ieeexplore.ieee.org/document/7309483/;jsessionid=59026A5071B86E279E983B907A3897FF",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11792,7 +11909,7 @@
           "docId": "10.5594-J18234",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309484/;jsessionid=3F627182DEC448A32EF97BFB5E98F4E0",
+          "actual": "https://ieeexplore.ieee.org/document/7309484/;jsessionid=4F6047F9C2FF2F49DD55EC5CF5F2BB7E",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11800,7 +11917,7 @@
           "docId": "10.5594-J18235",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309485/;jsessionid=DCCCB2C36E6E0CA7057A5C69FD2F5207",
+          "actual": "https://ieeexplore.ieee.org/document/7309485/;jsessionid=0507C90DCFD3062D18E856D1E83121DE",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11808,7 +11925,7 @@
           "docId": "10.5594-J18236",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309486/;jsessionid=9FF1A87EAEF5031FF6B3D60FBC79E6F5",
+          "actual": "https://ieeexplore.ieee.org/document/7309486/;jsessionid=68D76D5B3B2274A7B99F7E61EB223DA8",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11816,7 +11933,7 @@
           "docId": "10.5594-J18237",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309487/;jsessionid=49BF1C1BB94DF19783CE51C4A1FE4D57",
+          "actual": "https://ieeexplore.ieee.org/document/7309487/;jsessionid=12AFCB790C7859A835087EF245764614",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11824,7 +11941,7 @@
           "docId": "10.5594-J18238",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309488/;jsessionid=26329702807EAF59DA66D2EA60407C49",
+          "actual": "https://ieeexplore.ieee.org/document/7309488/;jsessionid=AD678818265A34F9714933BD49437804",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11832,7 +11949,7 @@
           "docId": "10.5594-J18239",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309489/;jsessionid=0505CD0ED567840F4A3EF8D96F0AA08C",
+          "actual": "https://ieeexplore.ieee.org/document/7309489/;jsessionid=121FD1EE99E4C87C6B71161708D6740E",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11840,7 +11957,7 @@
           "docId": "10.5594-J18240",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309490/;jsessionid=D42B056306E787F70708E475EBB38314",
+          "actual": "https://ieeexplore.ieee.org/document/7309490/;jsessionid=89CE49E3C02495146D4E0F6FFDC32949",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11848,7 +11965,7 @@
           "docId": "10.5594-J18241",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309491/;jsessionid=D7F484EC62681949E546B289C57CCC44",
+          "actual": "https://ieeexplore.ieee.org/document/7309491/;jsessionid=650F21671FE7298DBB744093CCF6DB63",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11856,7 +11973,7 @@
           "docId": "10.5594-J18242",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309492/;jsessionid=FCA0539350574099A864A43764DB1C93",
+          "actual": "https://ieeexplore.ieee.org/document/7309492/;jsessionid=EB617025A6EE83796581FCC721EB6444",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11864,7 +11981,7 @@
           "docId": "10.5594-J18243",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309493/;jsessionid=C35772F3D5621CBC7604E2470C3BACD2",
+          "actual": "https://ieeexplore.ieee.org/document/7309493/;jsessionid=C7A74E9A27D3C47F62937ADFB2D7AB76",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11872,7 +11989,7 @@
           "docId": "10.5594-J18244",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309494/;jsessionid=8AD5EF82857CFE55246239D44B585F49",
+          "actual": "https://ieeexplore.ieee.org/document/7309494/;jsessionid=FB84167EA8B29F27595168324539B8DC",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11880,7 +11997,7 @@
           "docId": "10.5594-J18245",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309495/;jsessionid=B48A449074E266F94EE74A403640DC2F",
+          "actual": "https://ieeexplore.ieee.org/document/7309495/;jsessionid=40F6FF39CC43506C082EABA01A314F75",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11888,7 +12005,7 @@
           "docId": "10.5594-J18246",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309496/;jsessionid=F4118798984AD3CC784CCCC92E2C635F",
+          "actual": "https://ieeexplore.ieee.org/document/7309496/;jsessionid=E60802D2D6AA760780A1843A44182593",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11896,7 +12013,7 @@
           "docId": "10.5594-J18247",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309497/;jsessionid=578B02A7B938E7D59D7E43632A92D0C0",
+          "actual": "https://ieeexplore.ieee.org/document/7309497/;jsessionid=855350077D2CB8884C4C10F5721F10D2",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11904,7 +12021,7 @@
           "docId": "10.5594-J18248",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309498/;jsessionid=62D23ACCFD1A6497FE6320E6D945FD04",
+          "actual": "https://ieeexplore.ieee.org/document/7309498/;jsessionid=5BB9477E632D3F57530284D65F709252",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11912,7 +12029,7 @@
           "docId": "10.5594-J18249",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309500/;jsessionid=B74BF8E6FB37283F67C2D201ADC16051",
+          "actual": "https://ieeexplore.ieee.org/document/7309500/;jsessionid=58A1C380C538601E13D7768B8AEE3464",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11920,7 +12037,7 @@
           "docId": "10.5594-J18250",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309501/;jsessionid=209413A5D33A46B6B62BDD121FF39FC8",
+          "actual": "https://ieeexplore.ieee.org/document/7309501/;jsessionid=48986A3A5F0327EEA071911050C20F11",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11928,7 +12045,7 @@
           "docId": "10.5594-J18251",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309502/;jsessionid=F3EBAC72E361E3C2B840C560D44F9AAA",
+          "actual": "https://ieeexplore.ieee.org/document/7309502/;jsessionid=7F7A85F2B4EE89AF9497D7093F136B5D",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11936,7 +12053,7 @@
           "docId": "10.5594-J18252",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309503/;jsessionid=9B6E591FE2F729A71274E3E019EDFFAD",
+          "actual": "https://ieeexplore.ieee.org/document/7309503/;jsessionid=1E4E0481B4420D112D3B7EB7E548995A",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11944,7 +12061,7 @@
           "docId": "10.5594-J18253",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309504/;jsessionid=DC43E666E75A934EC099F429374E158D",
+          "actual": "https://ieeexplore.ieee.org/document/7309504/;jsessionid=5BA87FBE4F91E87C3F0006206971E8B0",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11952,7 +12069,7 @@
           "docId": "10.5594-J18254",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309505/;jsessionid=A67C5D2FDDE38F9CD2C3929273C1DBDF",
+          "actual": "https://ieeexplore.ieee.org/document/7309505/;jsessionid=F14888F7ED6FFB37ED205B2B80E88166",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11960,7 +12077,7 @@
           "docId": "10.5594-J18255",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309499/;jsessionid=268C107367E744A32AA4A1521EA344F9",
+          "actual": "https://ieeexplore.ieee.org/document/7309499/;jsessionid=CCC182C75ACC401C9054B13A4DF75747",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11968,7 +12085,7 @@
           "docId": "10.5594-J18256",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309506/;jsessionid=261261F7E87832B32557A4F2F977D256",
+          "actual": "https://ieeexplore.ieee.org/document/7309506/;jsessionid=677D0DD275E3467399EA209FFA6B598C",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11976,7 +12093,7 @@
           "docId": "10.5594-J18257",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309507/;jsessionid=ACFABD3E5926DAA5C660D577C58C2F03",
+          "actual": "https://ieeexplore.ieee.org/document/7309507/;jsessionid=5E560B07F294529C907D36AE80B93C8E",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11984,7 +12101,7 @@
           "docId": "10.5594-J18258",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309508/;jsessionid=C0084028F8C6F8D84D54F00C4645E587",
+          "actual": "https://ieeexplore.ieee.org/document/7309508/;jsessionid=BD50AE69D58939E80C87E93CD06E86DA",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -11992,7 +12109,7 @@
           "docId": "10.5594-J18259",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309509/;jsessionid=9BD8533E05800E5483910FD8E89A65FD",
+          "actual": "https://ieeexplore.ieee.org/document/7309509/;jsessionid=52095D3F56F6992D7B16BA7052FA99A3",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12000,7 +12117,7 @@
           "docId": "10.5594-J18260",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309510/;jsessionid=5FEF08759D6C6DE6F52AD4CEA6F22F27",
+          "actual": "https://ieeexplore.ieee.org/document/7309510/;jsessionid=C6056F9AACB556A0997167FC5FB13F25",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12008,7 +12125,7 @@
           "docId": "10.5594-J18261",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309511/;jsessionid=6E6C044DFB02F22FCA8DE8012F3F3FDE",
+          "actual": "https://ieeexplore.ieee.org/document/7309511/;jsessionid=27CD63EFE1D7927B62B9B1745CC10969",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12016,7 +12133,7 @@
           "docId": "10.5594-J18262",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309512/;jsessionid=CB81AC083C13B1BD566DCA9EF31786EF",
+          "actual": "https://ieeexplore.ieee.org/document/7309512/;jsessionid=9230493A7A578C154FE5E253B3222AD1",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12024,7 +12141,7 @@
           "docId": "10.5594-J18263",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309513/;jsessionid=F963D7D244C98FA6A49094E7E4628B2F",
+          "actual": "https://ieeexplore.ieee.org/document/7309513/;jsessionid=7201F138BDF8B1971FCA111E06ECCF4D",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12032,7 +12149,7 @@
           "docId": "10.5594-J18264",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309514/;jsessionid=5A77888222DD830F96F5A201EB7750C6",
+          "actual": "https://ieeexplore.ieee.org/document/7309514/;jsessionid=4CDDA24F4064669DF2DF9CE37CCEACDA",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12040,7 +12157,7 @@
           "docId": "10.5594-J18265",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309515/;jsessionid=B980C2FDB0A6EAD7514A2E26171B194C",
+          "actual": "https://ieeexplore.ieee.org/document/7309515/;jsessionid=6E75029E22F61D4656D937991F25E507",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12048,7 +12165,7 @@
           "docId": "10.5594-J18266",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309516/;jsessionid=7359571A0D19B4D01F58321F7F1A7007",
+          "actual": "https://ieeexplore.ieee.org/document/7309516/;jsessionid=D42761BBB8043C6249F238C2513DB363",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12056,7 +12173,7 @@
           "docId": "10.5594-J18267",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309517/;jsessionid=A6D5698A42FEEF61D0D25F77190A885D",
+          "actual": "https://ieeexplore.ieee.org/document/7309517/;jsessionid=11C37BD3B9EB35627CE4A3BC83F1AFD8",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12064,7 +12181,7 @@
           "docId": "10.5594-J18268",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7309518/;jsessionid=5415151D5BB0FDA3DC1EACFE64944FAB",
+          "actual": "https://ieeexplore.ieee.org/document/7309518/;jsessionid=93687B0F2E87156DF14CD16D2C5B6DBD",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12088,7 +12205,15 @@
           "docId": "10.5594-j18476a",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271854/;jsessionid=EE7C2442681457F2853B4E3652A7E8D9",
+          "actual": "https://ieeexplore.ieee.org/document/7271854/;jsessionid=7C1B6F72549281EB14F2EF4EB6D2F89E",
+          "expectedPrefix": "https://journal.smpte.org/periodicals/",
+          "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
+        },
+        {
+          "docId": "10.5594-j18476b",
+          "publisher": "SMPTE",
+          "field": "resolvedHref",
+          "actual": "https://ieeexplore.ieee.org/document/7271855/;jsessionid=517440C41E56333130F945EA8783F278",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12096,7 +12221,31 @@
           "docId": "10.5594-j18476c",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271856/;jsessionid=94492404ADD66FCCB55BC87FD5F4EE44",
+          "actual": "https://ieeexplore.ieee.org/document/7271856/;jsessionid=E1B82D3E245482EF6DF1DE12E960D73F",
+          "expectedPrefix": "https://journal.smpte.org/periodicals/",
+          "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
+        },
+        {
+          "docId": "10.5594-j18476d",
+          "publisher": "SMPTE",
+          "field": "resolvedHref",
+          "actual": "https://ieeexplore.ieee.org/document/7271857/;jsessionid=795E4AC01FB3D5F6FA2535D0531FDB2B",
+          "expectedPrefix": "https://journal.smpte.org/periodicals/",
+          "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
+        },
+        {
+          "docId": "10.5594-j18476e",
+          "publisher": "SMPTE",
+          "field": "resolvedHref",
+          "actual": "https://ieeexplore.ieee.org/document/7271858/;jsessionid=C86800357A441DDFA3A481172BF3605B",
+          "expectedPrefix": "https://journal.smpte.org/periodicals/",
+          "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
+        },
+        {
+          "docId": "10.5594-j18476f",
+          "publisher": "SMPTE",
+          "field": "resolvedHref",
+          "actual": "https://ieeexplore.ieee.org/document/7271859/;jsessionid=390DD4C09E71EED3DFD9209E61E33470",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12104,7 +12253,15 @@
           "docId": "10.5594-j18476g",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271866/;jsessionid=A812165576EDD42F4C98F38ACA4CBA64",
+          "actual": "https://ieeexplore.ieee.org/document/7271866/;jsessionid=7BCC3CFEA255BBDE712AC3E09D58C70B",
+          "expectedPrefix": "https://journal.smpte.org/periodicals/",
+          "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
+        },
+        {
+          "docId": "10.5594-j18476h",
+          "publisher": "SMPTE",
+          "field": "resolvedHref",
+          "actual": "https://ieeexplore.ieee.org/document/7271867/;jsessionid=B418F0C5A4224C6EE598EB030870B5A4",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12112,7 +12269,7 @@
           "docId": "10.5594-j18476i",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271878/;jsessionid=5183CCDFA4CE9E9B6CAB411762A00AED",
+          "actual": "https://ieeexplore.ieee.org/document/7271878/;jsessionid=30A2436B7A66E8DE11E4F03D4547FEAF",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12120,7 +12277,15 @@
           "docId": "10.5594-j18476j",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271879/;jsessionid=D0596E11E1B587006440A3C4B2FD576A",
+          "actual": "https://ieeexplore.ieee.org/document/7271879/;jsessionid=331BF8C749E4C38D172EE9112312800C",
+          "expectedPrefix": "https://journal.smpte.org/periodicals/",
+          "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
+        },
+        {
+          "docId": "10.5594-j18476k",
+          "publisher": "SMPTE",
+          "field": "resolvedHref",
+          "actual": "https://ieeexplore.ieee.org/document/7271880/;jsessionid=136F77776DA531F45419DA4457B972D8",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12128,7 +12293,15 @@
           "docId": "10.5594-j18476l",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271881/;jsessionid=D0F670DB58B865F232C6EC1667C60476",
+          "actual": "https://ieeexplore.ieee.org/document/7271881/;jsessionid=F921D986AD013B1A054D918D1A92BF0F",
+          "expectedPrefix": "https://journal.smpte.org/periodicals/",
+          "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
+        },
+        {
+          "docId": "10.5594-j18491a",
+          "publisher": "SMPTE",
+          "field": "resolvedHref",
+          "actual": "https://ieeexplore.ieee.org/document/7271837/;jsessionid=27DC58777E532578DE4B39112D0FB246",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12136,7 +12309,7 @@
           "docId": "10.5594-j18491b",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271838/;jsessionid=68841B5BF7CC37110F06BF5376241779",
+          "actual": "https://ieeexplore.ieee.org/document/7271838/;jsessionid=9A5A27AFC7A8AFDCF46C0062CD93FA36",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12144,7 +12317,7 @@
           "docId": "10.5594-j18491c",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271839/;jsessionid=0F6F9BD32A9C0F459C37E5EACD92E03D",
+          "actual": "https://ieeexplore.ieee.org/document/7271839/;jsessionid=04C2A2FE9D58C533FE6BA2F862304E1F",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12152,7 +12325,7 @@
           "docId": "10.5594-j18491d",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271840/;jsessionid=00EBA576C95E57F223E2AF1309A1110B",
+          "actual": "https://ieeexplore.ieee.org/document/7271840/;jsessionid=CC17397DFF15A9233B269F28B1A6D744",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12160,7 +12333,7 @@
           "docId": "10.5594-j18491e",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271846/;jsessionid=5176409112CD62C70EA875900C36E4A3",
+          "actual": "https://ieeexplore.ieee.org/document/7271846/;jsessionid=31CF9FDAD7C859DC9D5DC33ADCC6C724",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12168,7 +12341,7 @@
           "docId": "10.5594-j18491f",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271847/;jsessionid=48066E2F6D49DB11DB3418CE353D7D7D",
+          "actual": "https://ieeexplore.ieee.org/document/7271847/;jsessionid=A30097B56103B55A570749866E97188D",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12176,7 +12349,7 @@
           "docId": "10.5594-j18491g",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271897/;jsessionid=E91CD84EE9565F8CE548AF5231BCB22E",
+          "actual": "https://ieeexplore.ieee.org/document/7271897/;jsessionid=A5CCFE99335C4738F6AA6FF432D96033",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12184,7 +12357,15 @@
           "docId": "10.5594-j18491h",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271898/;jsessionid=2955F41617F8AFBC453E3732217315F5",
+          "actual": "https://ieeexplore.ieee.org/document/7271898/;jsessionid=4AC8513569A78E59B2981ACCBAC4D277",
+          "expectedPrefix": "https://journal.smpte.org/periodicals/",
+          "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
+        },
+        {
+          "docId": "10.5594-j18491i",
+          "publisher": "SMPTE",
+          "field": "resolvedHref",
+          "actual": "https://ieeexplore.ieee.org/document/7271899/;jsessionid=9C9E214F74DF75DF349A791A8CA0BE25",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12192,7 +12373,7 @@
           "docId": "10.5594-j18491j",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271900/;jsessionid=34969768176CE3412EDBCF7A4EA67E96",
+          "actual": "https://ieeexplore.ieee.org/document/7271900/;jsessionid=A485F4E61F55D6947C5F3D0FC6CB2877",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12200,7 +12381,7 @@
           "docId": "10.5594-j18491k",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271901/;jsessionid=F026995230764F38867FAE7A27723642",
+          "actual": "https://ieeexplore.ieee.org/document/7271901/;jsessionid=C86BCC92E86BD00DF14F5D99CA403205",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12208,7 +12389,7 @@
           "docId": "10.5594-j18506a",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271903/;jsessionid=6BB18A0FD6289FBF42090B8EB6D24B48",
+          "actual": "https://ieeexplore.ieee.org/document/7271903/;jsessionid=CB43BB7BBBC89710E2C06F8D9064CB75",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12216,7 +12397,7 @@
           "docId": "10.5594-j18506b",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271904/;jsessionid=2E46DC6E791C81492541E2895206079F",
+          "actual": "https://ieeexplore.ieee.org/document/7271904/;jsessionid=A0D7250E18B0DCC8A2F5BD38596D35A2",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12224,7 +12405,7 @@
           "docId": "10.5594-j18506c",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271905/;jsessionid=6B931BCA72EE38617F4816F5D3EF9994",
+          "actual": "https://ieeexplore.ieee.org/document/7271905/;jsessionid=0076EE9DA4DAB2D73BF39B6BE48FC610",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12232,7 +12413,7 @@
           "docId": "10.5594-j18506d",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271906/;jsessionid=02BDF5F2031FC5863CA65B6D974DA43E",
+          "actual": "https://ieeexplore.ieee.org/document/7271906/;jsessionid=0BB90690E2E77A114970771007605ECD",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12240,7 +12421,7 @@
           "docId": "10.5594-j18506e",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271910/;jsessionid=12D22256757DF61996AC45E476159A06",
+          "actual": "https://ieeexplore.ieee.org/document/7271910/;jsessionid=8B56C7E21F754B1BE810D72AB6AD5654",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12248,7 +12429,7 @@
           "docId": "10.5594-j18506f",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271911/;jsessionid=3C50610EA795CAD818080B9DCDFBA08A",
+          "actual": "https://ieeexplore.ieee.org/document/7271911/;jsessionid=AC6FFF914A17601E1CD9E2298AC4704A",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12256,7 +12437,7 @@
           "docId": "10.5594-j18506g",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271912/;jsessionid=4B5F58F78DE916CD550DEB8B4D0F82F3",
+          "actual": "https://ieeexplore.ieee.org/document/7271912/;jsessionid=9ECD812DC8BB52BAC5196426E0344B60",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12264,7 +12445,7 @@
           "docId": "10.5594-j18506h",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271925/;jsessionid=9C3A1DC9A05D16CE53C69B09F576FFFB",
+          "actual": "https://ieeexplore.ieee.org/document/7271925/;jsessionid=253E32736936451FBA9950D59FE3A325",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12272,7 +12453,7 @@
           "docId": "10.5594-j18506i",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271926/;jsessionid=2D584770105B85F0E82E9D19A445F261",
+          "actual": "https://ieeexplore.ieee.org/document/7271926/;jsessionid=6A55A137FF5128933F0646857D6F1A68",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12280,7 +12461,7 @@
           "docId": "10.5594-j18506j",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271920/;jsessionid=952AAB35175D620BB9A8AE8585BE949F",
+          "actual": "https://ieeexplore.ieee.org/document/7271920/;jsessionid=1E05881AA93DD344797A28E762099DCA",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12288,7 +12469,7 @@
           "docId": "10.5594-j18522a",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271951/;jsessionid=A023C48713212A9BFBD54C3C363101F5",
+          "actual": "https://ieeexplore.ieee.org/document/7271951/;jsessionid=73F6B13AFD55D671EF6D775AFAEE7ACC",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12296,7 +12477,15 @@
           "docId": "10.5594-j18522b",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271952/;jsessionid=415687D8D2B1C67CFD910BA5FCBC5FB5",
+          "actual": "https://ieeexplore.ieee.org/document/7271952/;jsessionid=289106E18C4A4E3D9DA671BD1330804A",
+          "expectedPrefix": "https://journal.smpte.org/periodicals/",
+          "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
+        },
+        {
+          "docId": "10.5594-j18522c",
+          "publisher": "SMPTE",
+          "field": "resolvedHref",
+          "actual": "https://ieeexplore.ieee.org/document/7271953/;jsessionid=D027DC289642EA2C13ADFD2394B73FBE",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12304,7 +12493,7 @@
           "docId": "10.5594-j18522d",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271954/;jsessionid=BF2B57153AFA7950C0988F760BABBE04",
+          "actual": "https://ieeexplore.ieee.org/document/7271954/;jsessionid=4FE50197E37527A41BF40F29FD7BB481",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12312,7 +12501,7 @@
           "docId": "10.5594-j18522e",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271955/;jsessionid=0E1291013A7EB15FF837D99A3B87E90E",
+          "actual": "https://ieeexplore.ieee.org/document/7271955/;jsessionid=FD8502222C0AE5903A7F6DC0B0CAB574",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12320,7 +12509,7 @@
           "docId": "10.5594-j18522f",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271959/;jsessionid=A5B0B9A05D3A80229F68E186E9C56C3B",
+          "actual": "https://ieeexplore.ieee.org/document/7271959/;jsessionid=98E0FE0C5E79BB5BD510AD8E47781852",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12328,7 +12517,7 @@
           "docId": "10.5594-j18522g",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271960/;jsessionid=1047FB39E4EF469E73ABF767B7E2BCFC",
+          "actual": "https://ieeexplore.ieee.org/document/7271960/;jsessionid=5692EAE42500AB01B8748BAB105C092D",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12336,7 +12525,15 @@
           "docId": "10.5594-j18522h",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271961/;jsessionid=18FF9D2C4275BF700038D5BA4111E7D0",
+          "actual": "https://ieeexplore.ieee.org/document/7271961/;jsessionid=5BDFE788E114CB77D7366EE8AE07A1ED",
+          "expectedPrefix": "https://journal.smpte.org/periodicals/",
+          "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
+        },
+        {
+          "docId": "10.5594-j18522i",
+          "publisher": "SMPTE",
+          "field": "resolvedHref",
+          "actual": "https://ieeexplore.ieee.org/document/7271962/;jsessionid=CA1B6287037DB983420B426C9DBA6F59",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12344,7 +12541,7 @@
           "docId": "10.5594-j18522j",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271976/;jsessionid=B2FBF0DA2B6FE9D8906750B413B857FB",
+          "actual": "https://ieeexplore.ieee.org/document/7271976/;jsessionid=B83C53B171F51A8D0963F2C16494793F",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
@@ -12352,7 +12549,15 @@
           "docId": "10.5594-j18522k",
           "publisher": "SMPTE",
           "field": "resolvedHref",
-          "actual": "https://ieeexplore.ieee.org/document/7271977/;jsessionid=8DE948687596DE6C7110561085129794",
+          "actual": "https://ieeexplore.ieee.org/document/7271977/;jsessionid=FCD3BB80D5551811D7EA1F2289BE6222",
+          "expectedPrefix": "https://journal.smpte.org/periodicals/",
+          "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
+        },
+        {
+          "docId": "10.5594-j18522l",
+          "publisher": "SMPTE",
+          "field": "resolvedHref",
+          "actual": "https://ieeexplore.ieee.org/document/7271971/;jsessionid=EDD150263D0836453E5EF64683995B04",
           "expectedPrefix": "https://journal.smpte.org/periodicals/",
           "message": "Expected resolvedHref to start with https://journal.smpte.org/periodicals/"
         },
